@@ -1,0 +1,3054 @@
+/* ==========================================================================
+   Royal Oriental — Dapur & Kasir
+   Heritage glassmorphism control room. Every rule is scoped under .rok-admin.
+   ========================================================================== */
+
+.rok-admin {
+  --crimson: #780F14;
+  --crimson-deep: #560D11;
+  --gold: #EAB93E;
+  --gold-2: #E5A93B;
+  --lime: #9BC53D;
+  --espresso: #1E100B;
+  --cream: #FBF7F0;
+  --parchment: #EDE6D6;
+  --on-gold: #1E100B;
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --spring: cubic-bezier(.22, 1.35, .36, 1);
+  --topbar-h: 60px;
+  --ribbon-h: 32px;
+
+  /* Crimson Malam (default) */
+  --bg: #1E100B;
+  --bg-deep: #140A07;
+  --ink: #FBF7F0;
+  --ink-2: #E9DCCB;
+  --muted: #BFA994;
+  --faint: rgba(251, 247, 240, .56);
+  --surface: rgba(47, 25, 17, .76);
+  --surface-solid: #2B1811;
+  --surface-raised: #3A1F16;
+  --surface-2: rgba(20, 10, 7, .42);
+  --surface-3: rgba(251, 247, 240, .055);
+  --line: rgba(234, 185, 62, .2);
+  --line-strong: rgba(234, 185, 62, .44);
+  --line-soft: rgba(251, 247, 240, .09);
+  --field-bg: rgba(16, 8, 6, .58);
+  --field-border: rgba(234, 185, 62, .24);
+  --field-text: #FBF7F0;
+  --card-shadow: 0 18px 42px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(251, 247, 240, .07);
+  --shadow-soft: 0 8px 20px rgba(0, 0, 0, .24);
+  --pop-bg: #2A1610;
+  --pop-shadow: 0 26px 60px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(251, 247, 240, .08);
+  --scrim: rgba(8, 3, 2, .72);
+  --page-bg:
+    radial-gradient(1100px 520px at 8% -10%, rgba(120, 15, 20, .52), transparent 62%),
+    radial-gradient(900px 480px at 100% 0%, rgba(234, 185, 62, .09), transparent 58%),
+    repeating-linear-gradient(0deg, rgba(251, 247, 240, .022) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #1E100B 0%, #190D09 55%, #140A07 100%);
+  --paper-line: rgba(30, 16, 11, .16);
+  --accent-soft: rgba(234, 185, 62, .12);
+  --crimson-soft: rgba(120, 15, 20, .32);
+  --menu-thumb-bg: #1B0E09;
+
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.rok-admin[data-theme="light"],
+.rok-admin [data-theme="light"] {
+  --bg: #EDE6D6;
+  --bg-deep: #E1D6C1;
+  --ink: #1E100B;
+  --ink-2: #3D2619;
+  --muted: #77614F;
+  --faint: rgba(30, 16, 11, .58);
+  --surface: rgba(251, 247, 240, .84);
+  --surface-solid: #FBF7F0;
+  --surface-raised: #FFFDF8;
+  --surface-2: rgba(237, 230, 214, .62);
+  --surface-3: rgba(86, 13, 17, .045);
+  --line: rgba(86, 13, 17, .15);
+  --line-strong: rgba(120, 15, 20, .32);
+  --line-soft: rgba(86, 13, 17, .08);
+  --field-bg: #FFFDF8;
+  --field-border: rgba(86, 13, 17, .22);
+  --field-text: #1E100B;
+  --card-shadow: 0 14px 34px rgba(86, 45, 20, .13), inset 0 1px 0 rgba(255, 255, 255, .72);
+  --shadow-soft: 0 6px 18px rgba(86, 45, 20, .1);
+  --pop-bg: #FBF7F0;
+  --pop-shadow: 0 24px 54px rgba(56, 24, 10, .24), inset 0 1px 0 rgba(255, 255, 255, .8);
+  --scrim: rgba(30, 16, 11, .56);
+  --page-bg:
+    radial-gradient(1100px 520px at 6% -12%, rgba(120, 15, 20, .13), transparent 60%),
+    radial-gradient(900px 480px at 100% 0%, rgba(234, 185, 62, .2), transparent 56%),
+    repeating-linear-gradient(0deg, rgba(86, 13, 17, .026) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #F0E9DA 0%, #EDE6D6 48%, #E6DCC9 100%);
+  --paper-line: rgba(30, 16, 11, .16);
+  --accent-soft: rgba(229, 169, 59, .16);
+  --crimson-soft: rgba(120, 15, 20, .1);
+  --menu-thumb-bg: #F1E8D8;
+}
+
+.rok-admin *,
+.rok-admin *::before,
+.rok-admin *::after { box-sizing: border-box; }
+
+.rok-admin h1, .rok-admin h2, .rok-admin h3, .rok-admin h4, .rok-admin p,
+.rok-admin ul, .rok-admin ol, .rok-admin dl, .rok-admin dd, .rok-admin figure { margin: 0; }
+.rok-admin ul, .rok-admin ol { padding: 0; list-style: none; }
+.rok-admin img { display: block; max-width: 100%; }
+.rok-admin button, .rok-admin input, .rok-admin select, .rok-admin textarea { font: inherit; color: inherit; }
+.rok-admin button { cursor: pointer; background: none; border: 0; padding: 0; }
+.rok-admin button:disabled { cursor: not-allowed; }
+.rok-admin a { color: inherit; text-decoration: none; }
+.rok-admin table { border-collapse: collapse; width: 100%; }
+.rok-admin :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+.rok-admin ::selection { background: var(--gold); color: var(--espresso); }
+.rok-admin .rok-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Shared typography ---------- */
+.rok-admin .rok-kicker {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--gold-2); line-height: 1.35;
+}
+.rok-admin[data-theme="light"] .rok-kicker,
+.rok-admin [data-theme="light"] .rok-kicker { color: #8A6216; }
+.rok-admin .rok-card-title {
+  font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.06;
+  letter-spacing: .015em; text-transform: uppercase; color: var(--ink); margin-top: 5px;
+}
+.rok-admin .rok-section-title {
+  font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1.08;
+  letter-spacing: .015em; text-transform: uppercase; color: var(--ink); margin-top: 4px;
+}
+.rok-admin .rok-page-title {
+  font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 4vw, 54px);
+  line-height: .98; letter-spacing: .012em; text-transform: uppercase; color: var(--ink);
+  margin-top: 8px;
+}
+.rok-admin .rok-page-title em {
+  font-family: var(--font-serif); font-style: italic; font-weight: 600; text-transform: none;
+  font-size: .92em; letter-spacing: -.015em; color: var(--gold-2);
+}
+.rok-admin[data-theme="light"] .rok-page-title em,
+.rok-admin [data-theme="light"] .rok-page-title em { color: var(--crimson); }
+.rok-admin .rok-page-sub { margin-top: 9px; font-size: 13.5px; line-height: 1.6; color: var(--muted); max-width: 640px; }
+.rok-admin .rok-empty-line { font-size: 13px; color: var(--muted); padding: 14px 0; line-height: 1.55; }
+.rok-admin .rok-form-hint { font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+.rok-admin .rok-form-error { font-size: 11.5px; line-height: 1.5; color: #E98A7C; }
+.rok-admin[data-theme="light"] .rok-form-error,
+.rok-admin [data-theme="light"] .rok-form-error { color: #9C1B1B; }
+
+/* ---------- Shared buttons ---------- */
+.rok-admin .rok-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid transparent;
+  font-family: var(--font-sans); font-size: 12.5px; font-weight: 700; letter-spacing: .015em;
+  line-height: 1.1; white-space: nowrap; text-decoration: none; user-select: none;
+  transition: transform .2s var(--ease), background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.rok-admin .rok-btn:hover:not(:disabled) { transform: translateY(-1px); }
+.rok-admin .rok-btn:active:not(:disabled) { transform: translateY(0); }
+.rok-admin .rok-btn:disabled { opacity: .42; }
+.rok-admin .rok-btn-gold {
+  background: linear-gradient(180deg, #F3C858 0%, #EAB93E 46%, #E0A332 100%);
+  color: #1E100B; border-color: #B98424;
+  box-shadow: 0 8px 18px rgba(120, 70, 8, .28), inset 0 1px 0 rgba(255, 246, 214, .62);
+}
+.rok-admin .rok-btn-gold:hover:not(:disabled) { filter: brightness(1.05); box-shadow: 0 10px 22px rgba(120, 70, 8, .34), inset 0 1px 0 rgba(255, 246, 214, .7); }
+.rok-admin .rok-btn-outline {
+  background: var(--surface-2); color: var(--ink); border-color: var(--line-strong);
+}
+.rok-admin .rok-btn-outline:hover:not(:disabled) { border-color: var(--gold-2); background: var(--accent-soft); }
+.rok-admin .rok-btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.rok-admin .rok-btn-ghost:hover:not(:disabled) { background: var(--surface-3); border-color: var(--line-strong); }
+.rok-admin .rok-btn-ghost-dark {
+  background: rgba(251, 247, 240, .07); color: var(--ink); border-color: var(--line-soft);
+}
+.rok-admin .rok-btn-ghost-dark:hover:not(:disabled) { background: rgba(251, 247, 240, .12); }
+.rok-admin .rok-btn-danger { background: transparent; color: #E98A7C; border-color: rgba(233, 138, 124, .42); }
+.rok-admin .rok-btn-danger:hover:not(:disabled) { background: rgba(120, 15, 20, .16); border-color: #E98A7C; }
+.rok-admin[data-theme="light"] .rok-btn-danger,
+.rok-admin [data-theme="light"] .rok-btn-danger { color: #8E1418; border-color: rgba(120, 15, 20, .34); }
+.rok-admin[data-theme="light"] .rok-btn-danger:hover:not(:disabled),
+.rok-admin [data-theme="light"] .rok-btn-danger:hover:not(:disabled) { background: rgba(120, 15, 20, .08); border-color: #780F14; }
+.rok-admin .rok-btn-danger-solid {
+  background: linear-gradient(180deg, #8E151A 0%, #780F14 55%, #5F0B0F 100%);
+  color: #FBF7F0; border-color: #4A080B; box-shadow: 0 8px 18px rgba(86, 13, 17, .32), inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+.rok-admin .rok-btn-wa {
+  background: var(--surface-3); color: var(--ink); border-color: var(--line-strong);
+}
+.rok-admin .rok-btn-wa:hover:not(:disabled) { border-color: var(--gold-2); background: var(--accent-soft); }
+.rok-admin .rok-btn-sm { min-height: 32px; padding: 0 11px; font-size: 11.5px; border-radius: 8px; gap: 6px; }
+.rok-admin .rok-btn-icon { width: 40px; padding: 0; flex: none; }
+.rok-admin .rok-btn-block { width: 100%; }
+.rok-admin .rok-btn-grow { flex: 1 1 auto; min-width: 0; }
+.rok-admin .rok-text-btn {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700;
+  color: var(--gold-2); padding: 4px 2px; border-radius: 6px; transition: color .2s ease, gap .2s ease;
+}
+.rok-admin[data-theme="light"] .rok-text-btn, .rok-admin [data-theme="light"] .rok-text-btn { color: #7A1116; }
+.rok-admin .rok-text-btn:hover { color: var(--gold); gap: 7px; }
+.rok-admin .rok-icon-btn {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; flex: none;
+  border-radius: 9px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+  transition: border-color .2s ease, background-color .2s ease, transform .2s ease;
+}
+.rok-admin .rok-icon-btn:hover { border-color: var(--gold-2); background: var(--accent-soft); transform: rotate(4deg); }
+.rok-admin .rok-arrow-btn {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none;
+  border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+  transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+}
+.rok-admin .rok-arrow-btn:hover:not(:disabled) { border-color: var(--gold-2); background: var(--accent-soft); color: var(--gold); }
+.rok-admin[data-theme="light"] .rok-arrow-btn:hover:not(:disabled),
+.rok-admin [data-theme="light"] .rok-arrow-btn:hover:not(:disabled) { color: var(--crimson); }
+.rok-admin .rok-arrow-btn:disabled { opacity: .32; }
+
+/* ---------- Chips / pills / dots / statuses ---------- */
+.rok-admin .rok-chip {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 26px; padding: 3px 9px;
+  border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2);
+  font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: .05em;
+  color: var(--ink-2); white-space: nowrap; line-height: 1.3;
+}
+.rok-admin .rok-chip-gold { background: var(--accent-soft); border-color: var(--line-strong); color: var(--gold); }
+.rok-admin[data-theme="light"] .rok-chip-gold, .rok-admin [data-theme="light"] .rok-chip-gold { color: #7A520D; }
+.rok-admin .rok-pill {
+  display: inline-flex; align-items: center; min-height: 24px; padding: 2px 9px; border-radius: 7px;
+  border: 1px solid var(--line); font-family: var(--font-mono); font-size: 9.5px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; line-height: 1.3;
+}
+.rok-admin .rok-pill-neutral { background: var(--surface-2); color: var(--ink-2); }
+.rok-admin .rok-pill-gold { background: var(--accent-soft); color: var(--gold); border-color: var(--line-strong); }
+.rok-admin[data-theme="light"] .rok-pill-gold, .rok-admin [data-theme="light"] .rok-pill-gold { color: #7A520D; }
+.rok-admin .rok-pill-crimson { background: rgba(120, 15, 20, .82); color: #FBF7F0; border-color: rgba(234, 185, 62, .4); }
+.rok-admin .rok-pill-muted { background: transparent; color: var(--muted); }
+.rok-admin .rok-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.rok-admin .rok-dot-gold { background: var(--gold); }
+.rok-admin .rok-dot-crimson { background: #C8363B; }
+.rok-admin .rok-dot-cream { background: #FBF7F0; border: 1px solid rgba(30, 16, 11, .35); }
+.rok-admin[data-theme="light"] .rok-dot-cream, .rok-admin [data-theme="light"] .rok-dot-cream { background: #B99C7A; border-color: transparent; }
+
+.rok-admin .rok-status {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 22px; padding: 2px 8px;
+  border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2);
+  font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; letter-spacing: .07em;
+  text-transform: uppercase; white-space: nowrap; color: var(--ink-2); line-height: 1.25;
+}
+.rok-admin .rok-status-baru { background: rgba(234, 185, 62, .16); border-color: rgba(234, 185, 62, .5); color: var(--gold); }
+.rok-admin[data-theme="light"] .rok-status-baru, .rok-admin [data-theme="light"] .rok-status-baru { color: #7A520D; }
+.rok-admin .rok-status-dimasak { background: rgba(120, 15, 20, .78); border-color: rgba(234, 185, 62, .42); color: #FBF7F0; }
+.rok-admin .rok-status-siap-saji { background: #FBF7F0; border-color: #D9C7AA; color: #1E100B; }
+.rok-admin .rok-status-selesai, .rok-admin .rok-status-bill { background: rgba(234, 185, 62, .92); border-color: #B98424; color: #1E100B; }
+.rok-admin .rok-status-terisi { background: rgba(234, 185, 62, .16); border-color: rgba(234, 185, 62, .45); color: var(--gold); }
+.rok-admin[data-theme="light"] .rok-status-terisi, .rok-admin [data-theme="light"] .rok-status-terisi { color: #7A520D; }
+.rok-admin .rok-status-reserved { background: var(--surface-2); border-color: var(--line-strong); color: var(--ink-2); }
+.rok-admin .rok-status-kosong { background: transparent; color: var(--muted); border-style: dashed; }
+
+.rok-admin .rok-station-tag {
+  display: inline-flex; align-items: center; min-height: 22px; padding: 2px 8px; border-radius: 6px;
+  font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; white-space: nowrap; border: 1px solid var(--line); line-height: 1.25;
+}
+.rok-admin .rok-station-wok { background: rgba(120, 15, 20, .34); border-color: rgba(234, 185, 62, .36); color: var(--ink); }
+.rok-admin[data-theme="light"] .rok-station-wok, .rok-admin [data-theme="light"] .rok-station-wok { background: rgba(120, 15, 20, .09); color: #780F14; }
+.rok-admin .rok-station-steamer { background: var(--accent-soft); border-color: var(--line-strong); color: var(--gold); }
+.rok-admin[data-theme="light"] .rok-station-steamer, .rok-admin [data-theme="light"] .rok-station-steamer { color: #7A520D; }
+.rok-admin .rok-station-bar-kopi { background: var(--surface-2); border-color: var(--line); color: var(--ink-2); }
+
+/* ---------- Forms ---------- */
+.rok-admin .rok-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.rok-admin .rok-field > span {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted);
+}
+.rok-admin .rok-field > span em { font-style: normal; font-weight: 500; letter-spacing: .01em; text-transform: none; color: var(--gold-2); font-size: 10.5px; }
+.rok-admin[data-theme="light"] .rok-field > span em, .rok-admin [data-theme="light"] .rok-field > span em { color: #8A6216; }
+.rok-admin .rok-field input, .rok-admin .rok-field select, .rok-admin .rok-field textarea,
+.rok-admin .rok-date-field input {
+  width: 100%; min-height: 40px; padding: 8px 11px; border-radius: 9px;
+  border: 1px solid var(--field-border); background: var(--field-bg); color: var(--field-text);
+  font-size: 13px; line-height: 1.4; transition: border-color .2s ease, box-shadow .2s ease;
+}
+.rok-admin .rok-field textarea { resize: vertical; min-height: 64px; }
+.rok-admin .rok-field input:focus, .rok-admin .rok-field select:focus, .rok-admin .rok-field textarea:focus,
+.rok-admin .rok-date-field input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(234, 185, 62, .18); }
+.rok-admin .rok-field input[aria-invalid="true"] { border-color: #D86A5E; box-shadow: 0 0 0 3px rgba(216, 106, 94, .16); }
+.rok-admin .rok-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.rok-admin .rok-field select {
+  appearance: none; -webkit-appearance: none; padding-right: 30px; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 17px, calc(100% - 10px) 17px; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+}
+.rok-admin .rok-field select option { background: var(--surface-solid); color: var(--ink); }
+.rok-admin .rok-search {
+  display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px;
+  border-radius: 10px; border: 1px solid var(--field-border); background: var(--field-bg); color: var(--muted);
+  transition: border-color .2s ease, box-shadow .2s ease; min-width: 0;
+}
+.rok-admin .rok-search:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(234, 185, 62, .16); }
+.rok-admin .rok-search input {
+  flex: 1; min-width: 0; border: 0; background: transparent; padding: 0; min-height: 36px;
+  font-size: 13px; color: var(--field-text); outline: none;
+}
+.rok-admin .rok-search input::placeholder { color: var(--faint); }
+.rok-admin .rok-search-sm { min-height: 34px; padding: 0 10px; width: 220px; max-width: 100%; }
+.rok-admin .rok-search-sm input { min-height: 30px; font-size: 12px; }
+.rok-admin .rok-search-clear { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; color: var(--muted); }
+.rok-admin .rok-search-clear:hover { background: var(--surface-3); color: var(--ink); }
+
+.rok-admin .rok-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.rok-admin .rok-chip-btn {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 11px;
+  border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2);
+  font-size: 11.5px; font-weight: 600; color: var(--ink-2); white-space: nowrap;
+  transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+}
+.rok-admin .rok-chip-btn b { font-family: var(--font-mono); font-size: 10px; opacity: .7; font-weight: 600; }
+.rok-admin .rok-chip-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+.rok-admin .rok-chip-btn.is-active { background: linear-gradient(180deg, #F3C858, #E5A93B); border-color: #B98424; color: #1E100B; box-shadow: 0 4px 12px rgba(120, 70, 8, .22); }
+.rok-admin .rok-chip-btn.is-active b { opacity: .75; }
+
+.rok-admin .rok-seg {
+  display: inline-flex; padding: 3px; gap: 2px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--surface-2);
+}
+.rok-admin .rok-seg button {
+  min-height: 32px; padding: 0 11px; border-radius: 7px; font-size: 11.5px; font-weight: 700;
+  color: var(--muted); white-space: nowrap; transition: background-color .2s ease, color .2s ease;
+}
+.rok-admin .rok-seg button:hover { color: var(--ink); }
+.rok-admin .rok-seg button.is-active { background: var(--accent-soft); color: var(--gold); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.rok-admin[data-theme="light"] .rok-seg button.is-active, .rok-admin [data-theme="light"] .rok-seg button.is-active { background: #780F14; color: #FBF7F0; box-shadow: 0 4px 10px rgba(86, 13, 17, .22); }
+
+/* Switch */
+.rok-admin .rok-switch {
+  position: relative; width: 40px; height: 23px; flex: none; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--surface-2);
+  transition: background-color .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.rok-admin .rok-switch-knob {
+  position: absolute; top: 2px; left: 2px; width: 17px; height: 17px; border-radius: 50%;
+  background: #EADCC8; box-shadow: 0 2px 5px rgba(0, 0, 0, .35);
+  transition: transform .24s var(--spring), background-color .2s ease;
+}
+.rok-admin .rok-switch.is-on { background: linear-gradient(180deg, #8E151A, #6B0D12); border-color: var(--gold-2); }
+.rok-admin .rok-switch.is-on .rok-switch-knob { transform: translateX(17px); background: var(--gold); }
+.rok-admin .rok-switch:disabled { opacity: .4; }
+
+/* Stepper */
+.rok-admin .rok-stepper {
+  display: inline-flex; align-items: center; flex: none; height: 30px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--surface-2); overflow: hidden;
+}
+.rok-admin .rok-stepper button { display: grid; place-items: center; width: 27px; height: 100%; font-size: 15px; color: var(--ink); }
+.rok-admin .rok-stepper button:hover:not(:disabled) { background: var(--accent-soft); color: var(--gold); }
+.rok-admin .rok-stepper button:disabled { opacity: .3; }
+.rok-admin .rok-stepper b { min-width: 24px; text-align: center; font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; }
+
+/* Cards & generic layout */
+.rok-admin .rok-card {
+  position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: var(--card-shadow); backdrop-filter: blur(14px) saturate(122%); -webkit-backdrop-filter: blur(14px) saturate(122%);
+  overflow: hidden;
+}
+.rok-admin .rok-card-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 18px 20px 0;
+}
+.rok-admin .rok-empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+  padding: 34px 20px; text-align: center; color: var(--muted);
+}
+.rok-admin .rok-empty b { font-family: var(--font-display); font-weight: 400; font-size: 20px; letter-spacing: .02em; color: var(--ink); text-transform: uppercase; }
+.rok-admin .rok-empty span { font-size: 12.5px; max-width: 320px; line-height: 1.5; }
+.rok-admin .rok-empty .rok-btn { margin-top: 8px; }
+.rok-admin .rok-empty-card { border: 1px dashed var(--line-strong); border-radius: 16px; background: var(--surface-2); }
+
+/* ==========================================================================
+   Boot & The Ledger passcode gate
+   ========================================================================== */
+.rok-admin .rok-boot {
+  min-height: 100vh; display: grid; place-items: center;
+  background:
+    radial-gradient(900px 520px at 20% 0%, rgba(120, 15, 20, .55), transparent 62%),
+    linear-gradient(180deg, #1E100B, #120907);
+}
+.rok-admin .rok-boot-card {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 34px 42px;
+  border-radius: 18px; border: 1px solid rgba(234, 185, 62, .28); background: rgba(30, 16, 11, .72);
+  color: #FBF7F0; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+}
+.rok-admin .rok-boot-crest { width: 46px; height: 46px; color: #EAB93E; }
+.rok-admin .rok-boot-card span { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; color: #EAB93E; }
+.rok-admin .rok-boot-card strong { font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: 20px; }
+.rok-admin .rok-boot-card i { width: 120px; height: 2px; background: linear-gradient(90deg, transparent, #EAB93E, transparent); animation: rok-pulse 1.2s ease-in-out infinite; }
+@keyframes rok-pulse { 0%, 100% { opacity: .25; transform: scaleX(.6); } 50% { opacity: 1; transform: scaleX(1); } }
+
+.rok-admin .rok-gate {
+  position: relative; min-height: 100vh; overflow-x: clip; color: #FBF7F0;
+  background:
+    radial-gradient(1000px 620px at 14% 4%, rgba(120, 15, 20, .65), transparent 62%),
+    radial-gradient(760px 500px at 92% 88%, rgba(234, 185, 62, .12), transparent 60%),
+    repeating-linear-gradient(115deg, rgba(251, 247, 240, .025) 0 1px, transparent 1px 5px),
+    linear-gradient(145deg, #3A0A0D 0%, #560D11 34%, #2A0F0A 68%, #1E100B 100%);
+  font-family: var(--font-sans);
+}
+.rok-admin .rok-gate::before {
+  content: ""; position: absolute; inset: 14px; border: 1px solid rgba(234, 185, 62, .2); border-radius: 6px; pointer-events: none;
+}
+.rok-admin .rok-gate::after {
+  content: ""; position: absolute; inset: 20px; border: 1px dashed rgba(234, 185, 62, .12); border-radius: 4px; pointer-events: none;
+}
+.rok-admin .rok-gate-loading { display: grid; place-items: center; }
+.rok-admin .rok-gate-loading-card { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.rok-admin .rok-gate-loading-crest { width: 54px; height: 54px; color: #EAB93E; }
+.rok-admin .rok-gate-loading-card p { font-family: var(--font-serif); font-style: italic; font-size: 19px; color: #FBF7F0; }
+
+.rok-admin .rok-gate-inner {
+  position: relative; z-index: 1; width: min(1260px, 100% - 64px); margin: 0 auto; min-height: 100vh;
+  padding: 46px 0 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(430px, 520px);
+  gap: clamp(20px, 3vw, 48px); align-items: center;
+}
+.rok-admin .rok-gate-intro { position: relative; z-index: 2; padding-left: clamp(0px, 2vw, 20px); }
+.rok-admin .rok-gate-kicker {
+  display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 10.5px;
+  font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #EAB93E;
+}
+.rok-admin .rok-gate-kicker::before { content: ""; width: 34px; height: 1px; background: #EAB93E; }
+.rok-admin .rok-gate-headline {
+  margin-top: 20px; font-family: var(--font-display); font-weight: 400; font-size: clamp(48px, 6.2vw, 86px);
+  line-height: .96; letter-spacing: .012em; text-transform: uppercase; color: #FBF7F0;
+  text-shadow: 0 4px 26px rgba(0, 0, 0, .35);
+}
+.rok-admin .rok-gate-headline em {
+  display: inline-block; font-family: var(--font-serif); font-style: italic; font-weight: 600; text-transform: none;
+  letter-spacing: -.02em; font-size: .9em; color: #EAB93E; margin-top: 4px;
+}
+.rok-admin .rok-gate-lead { margin-top: 22px; max-width: 520px; font-size: 14.5px; line-height: 1.72; color: #E9DCCB; }
+.rok-admin .rok-gate-facts {
+  display: flex; flex-wrap: wrap; gap: 0; margin-top: 30px; border-top: 1px solid rgba(234, 185, 62, .28);
+  border-bottom: 1px solid rgba(234, 185, 62, .28); width: fit-content; max-width: 100%;
+}
+.rok-admin .rok-gate-facts li { display: flex; flex-direction: column; gap: 2px; padding: 14px 26px 14px 0; margin-right: 26px; border-right: 1px solid rgba(234, 185, 62, .2); }
+.rok-admin .rok-gate-facts li:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+.rok-admin .rok-gate-facts b { font-family: var(--font-display); font-weight: 400; font-size: 34px; line-height: 1; color: #EAB93E; letter-spacing: .02em; }
+.rok-admin .rok-gate-facts span { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: #D9C7B2; }
+.rok-admin .rok-gate-hint {
+  display: inline-flex; align-items: center; gap: 7px; margin-top: 22px; padding: 7px 12px;
+  border-radius: 8px; border: 1px solid rgba(251, 247, 240, .16); background: rgba(30, 16, 11, .34);
+  font-size: 11.5px; color: #E9DCCB;
+}
+.rok-admin .rok-gate-hint b { font-family: var(--font-mono); color: #EAB93E; letter-spacing: .08em; }
+
+.rok-admin .rok-gate-stage { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; }
+.rok-admin .rok-gate-stage-inner { position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; width: 100%; perspective: 1800px; }
+.rok-admin .rok-gate-book {
+  position: relative; width: 424px; max-width: 100%; height: 596px; margin-left: 34px;
+  transform-style: preserve-3d; perspective: 1800px;
+  filter: drop-shadow(0 34px 36px rgba(0, 0, 0, .48)) drop-shadow(0 10px 10px rgba(0, 0, 0, .35));
+}
+.rok-admin .rok-gate-page {
+  position: absolute; inset: 0; z-index: 1; border-radius: 7px 15px 15px 7px; overflow: hidden;
+  background:
+    repeating-linear-gradient(0deg, rgba(86, 45, 20, .035) 0 1px, transparent 1px 4px),
+    radial-gradient(420px 300px at 78% 10%, rgba(255, 255, 255, .55), transparent 65%),
+    linear-gradient(105deg, #E7DAC3 0%, #FBF7F0 14%, #F6EFE2 62%, #E9DDC8 100%);
+  color: #1E100B; box-shadow: inset 14px 0 22px -12px rgba(30, 16, 11, .42), inset 0 0 0 1px rgba(30, 16, 11, .12);
+  transform-style: preserve-3d;
+}
+.rok-admin .rok-gate-page::before {
+  content: ""; position: absolute; inset: 12px; border: 1px solid rgba(120, 15, 20, .22); border-radius: 4px 10px 10px 4px; pointer-events: none;
+}
+.rok-admin .rok-gate-page::after {
+  content: ""; position: absolute; left: 11px; top: 0; bottom: 0; width: 1px; background: rgba(86, 13, 17, .22); box-shadow: 3px 0 0 rgba(86, 13, 17, .1), 6px 0 0 rgba(86, 13, 17, .06);
+}
+.rok-admin .rok-gate-page-inner {
+  position: relative; z-index: 1; height: 100%; padding: 24px 26px 18px 36px;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.rok-admin .rok-gate-page-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 24px; }
+.rok-admin .rok-gate-page-label { font-family: var(--font-mono); font-size: 9px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8A6216; }
+.rok-admin .rok-gate-close-cover {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 7px; border-radius: 6px;
+  font-size: 10px; font-weight: 700; color: #780F14; border: 1px solid rgba(120, 15, 20, .24); background: rgba(251, 247, 240, .6);
+}
+.rok-admin .rok-gate-close-cover:hover { background: rgba(120, 15, 20, .08); }
+.rok-admin .rok-gate-page-title {
+  margin-top: 14px; font-family: var(--font-display); font-weight: 400; font-size: 31px; line-height: 1.02;
+  text-transform: uppercase; letter-spacing: .015em; color: #560D11;
+}
+.rok-admin .rok-gate-page-sub { margin-top: 7px; font-size: 11.5px; line-height: 1.55; color: #6E5746; max-width: 320px; }
+.rok-admin .rok-gate-form { margin-top: 15px; display: flex; flex-direction: column; }
+.rok-admin .rok-pin-cells { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+.rok-admin .rok-pin-cell {
+  display: grid; place-items: center; height: 54px; border-radius: 10px;
+  border: 1.5px solid rgba(86, 13, 17, .24); background: rgba(255, 253, 248, .78);
+  font-family: var(--font-mono); font-size: 24px; font-weight: 700; color: #1E100B;
+  box-shadow: inset 0 2px 5px rgba(86, 45, 20, .08); transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.rok-admin .rok-pin-cell.is-active { border-color: #B98424; box-shadow: 0 0 0 3px rgba(234, 185, 62, .28), inset 0 2px 5px rgba(86, 45, 20, .08); background: #FFFDF8; }
+.rok-admin .rok-pin-cell.is-filled { border-color: rgba(120, 15, 20, .6); }
+.rok-admin .rok-pin-input {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: text; border: 0; padding: 0;
+  font-size: 16px; color: transparent; background: transparent;
+}
+.rok-admin .rok-pin-cells.is-shake { animation: rok-shake .42s ease; }
+@keyframes rok-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+.rok-admin .rok-gate-error-slot { min-height: 30px; display: flex; align-items: center; padding-top: 6px; }
+.rok-admin .rok-gate-error { font-size: 11px; line-height: 1.4; font-weight: 600; color: #9C1B1B; }
+.rok-admin .rok-keypad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 2px; }
+.rok-admin .rok-key {
+  height: 40px; border-radius: 9px; border: 1px solid rgba(86, 13, 17, .18);
+  background: linear-gradient(180deg, rgba(255, 253, 248, .94), rgba(243, 235, 222, .92));
+  font-family: var(--font-mono); font-size: 15px; font-weight: 600; color: #1E100B;
+  box-shadow: 0 2px 0 rgba(86, 45, 20, .16), inset 0 1px 0 rgba(255, 255, 255, .8);
+  transition: transform .12s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.rok-admin .rok-key:hover { border-color: #B98424; background: #FFF8E8; }
+.rok-admin .rok-key:active { transform: translateY(2px); box-shadow: 0 0 0 rgba(86, 45, 20, .16); }
+.rok-admin .rok-key.is-meta { background: rgba(86, 13, 17, .08); color: #560D11; font-size: 13px; }
+.rok-admin .rok-gate-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 11px; }
+.rok-admin .rok-gate-submit { min-height: 42px; }
+.rok-admin .rok-gate-page-foot {
+  margin-top: auto; padding-top: 10px; border-top: 1px dashed rgba(86, 13, 17, .22);
+  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: #7A6552;
+  display: flex; justify-content: space-between; gap: 8px;
+}
+.rok-admin .rok-gate-page-foot b { color: #780F14; letter-spacing: .14em; }
+.rok-admin .rok-gate-success { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; padding: 20px 0 30px; }
+.rok-admin .rok-gate-success-mark { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: #780F14; color: #EAB93E; border: 2px solid #EAB93E; box-shadow: 0 8px 22px rgba(86, 13, 17, .3); }
+.rok-admin .rok-gate-success h2 { font-family: var(--font-display); font-weight: 400; font-size: 34px; text-transform: uppercase; color: #560D11; }
+.rok-admin .rok-gate-success p { font-size: 12.5px; color: #6E5746; max-width: 250px; line-height: 1.55; }
+
+.rok-admin .rok-gate-cover {
+  position: absolute; inset: 0; z-index: 3; transform-origin: left center; transform-style: preserve-3d;
+  transform: rotateY(0deg); transition: transform 1.05s cubic-bezier(.24, 1, .36, 1); cursor: pointer;
+}
+.rok-admin .rok-gate-book.is-open .rok-gate-cover { transform: rotateY(-125deg); cursor: default; }
+.rok-admin .rok-gate-cover-face {
+  position: absolute; inset: 0; border-radius: 7px 15px 15px 7px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+.rok-admin .rok-gate-cover-front {
+  background:
+    radial-gradient(360px 260px at 28% 16%, rgba(234, 185, 62, .16), transparent 62%),
+    repeating-linear-gradient(45deg, rgba(0, 0, 0, .08) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, rgba(251, 247, 240, .025) 0 1px, transparent 1px 4px),
+    linear-gradient(135deg, #6E1014 0%, #560D11 42%, #3E090C 100%);
+  box-shadow: inset 10px 0 18px -8px rgba(0, 0, 0, .65), inset -2px 0 0 rgba(234, 185, 62, .3), inset 0 0 0 1px rgba(234, 185, 62, .34);
+  color: #FBF7F0; cursor: pointer;
+}
+.rok-admin .rok-gate-cover-front::before {
+  content: ""; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, transparent, rgba(234, 185, 62, .5) 8%, rgba(234, 185, 62, .5) 92%, transparent); opacity: .7;
+}
+.rok-admin .rok-gate-cover-frame {
+  position: absolute; inset: 22px 22px 22px 28px; border: 1px solid rgba(234, 185, 62, .52); border-radius: 4px 10px 10px 4px;
+  display: flex; flex-direction: column; align-items: center; text-align: center; padding: 26px 22px 20px;
+  background: linear-gradient(180deg, rgba(30, 16, 11, .14), rgba(30, 16, 11, .3));
+  box-shadow: inset 0 0 0 4px rgba(86, 13, 17, .5), inset 0 0 0 5px rgba(234, 185, 62, .28);
+}
+.rok-admin .rok-gate-cover-est { font-family: var(--font-mono); font-size: 8.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #EAB93E; }
+.rok-admin .rok-gate-crest { width: 132px; height: 132px; color: #EAB93E; margin-top: 22px; opacity: .96; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .35)); }
+.rok-admin .rok-gate-cover-title {
+  font-family: var(--font-display); font-weight: 400; font-size: 62px; line-height: .95; letter-spacing: .02em;
+  text-transform: uppercase; color: #FBF7F0; margin-top: 16px; text-shadow: 0 3px 0 rgba(30, 16, 11, .5), 0 10px 24px rgba(0, 0, 0, .4);
+}
+.rok-admin .rok-gate-cover-sub { font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: 22px; color: #EAB93E; margin-top: 4px; }
+.rok-admin .rok-gate-cover-rule { width: 74px; height: 1px; background: #EAB93E; margin: 17px 0 12px; position: relative; }
+.rok-admin .rok-gate-cover-rule::after { content: "✦"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%); background: #560D11; padding: 0 7px; font-size: 9px; color: #EAB93E; }
+.rok-admin .rok-gate-cover-meta { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .12em; text-transform: uppercase; color: #E1CFBA; line-height: 1.7; max-width: 250px; }
+.rok-admin .rok-gate-open {
+  margin-top: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 22px;
+  border-radius: 9px; background: linear-gradient(180deg, #F3C858, #E5A93B); color: #1E100B;
+  border: 1px solid #B98424; font-size: 12.5px; font-weight: 800; letter-spacing: .04em;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 246, 214, .6);
+  transition: transform .2s var(--ease), filter .2s ease;
+}
+.rok-admin .rok-gate-open:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.rok-admin .rok-gate-open span { font-family: var(--font-mono); font-weight: 700; }
+.rok-admin .rok-gate-cover-foot { margin-top: 14px; font-family: var(--font-mono); font-size: 8px; letter-spacing: .14em; text-transform: uppercase; color: #D3BFA8; }
+.rok-admin .rok-gate-cover-back {
+  transform: rotateY(180deg); background: linear-gradient(135deg, #F4ECDD, #E4D6BE); color: #1E100B;
+  box-shadow: inset -12px 0 22px -12px rgba(30, 16, 11, .35), inset 0 0 0 1px rgba(86, 13, 17, .25);
+  display: grid; place-items: center; padding: 38px;
+}
+.rok-admin .rok-gate-cover-back-inner { border: 1px solid rgba(120, 15, 20, .28); border-radius: 6px; padding: 26px 22px; text-align: center; display: flex; flex-direction: column; gap: 12px; }
+.rok-admin .rok-gate-plate-kicker { font-family: var(--font-mono); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: #8A6216; }
+.rok-admin .rok-gate-plate { font-family: var(--font-serif); font-style: italic; font-size: 17px; line-height: 1.55; color: #3D2619; }
+.rok-admin .rok-gate-plate-sign { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .16em; color: #780F14; }
+.rok-admin .rok-gate-stage-note {
+  display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 9px;
+  letter-spacing: .08em; text-transform: uppercase; color: rgba(251, 247, 240, .58); text-align: center;
+}
+
+/* ==========================================================================
+   Workspace, topbar, ribbon
+   ========================================================================== */
+.rok-admin .rok-workspace {
+  min-height: 100vh; background: var(--page-bg);
+  color: var(--ink); position: relative;
+}
+.rok-admin .rok-topbar {
+  position: sticky; top: 0; z-index: 60; height: 60px;
+  background: linear-gradient(180deg, rgba(86, 13, 17, .93) 0%, rgba(105, 13, 18, .88) 55%, rgba(86, 13, 17, .92) 100%);
+  backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-bottom: 1px solid rgba(234, 185, 62, .42);
+  box-shadow: 0 10px 30px rgba(10, 3, 2, .34), inset 0 1px 0 rgba(251, 247, 240, .1);
+  color: #FBF7F0;
+}
+.rok-admin .rok-topbar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(234, 185, 62, .7) 18%, rgba(234, 185, 62, .7) 82%, transparent);
+  opacity: .55; pointer-events: none;
+}
+.rok-admin .rok-topbar-inner {
+  width: min(1460px, 100%); height: 60px; margin: 0 auto; padding: 0 clamp(14px, 2.4vw, 30px);
+  display: flex; align-items: center; gap: clamp(10px, 1.6vw, 22px);
+}
+.rok-admin .rok-brand { display: flex; align-items: center; gap: 10px; flex: none; border-radius: 8px; }
+.rok-admin .rok-brand-mark {
+  display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 9px;
+  background: linear-gradient(145deg, #95181D 0%, #650C10 55%, #4A080B 100%);
+  border: 1px solid rgba(234, 185, 62, .82); color: #EAB93E;
+  font-family: var(--font-serif); font-weight: 800; font-size: 14px; letter-spacing: -.05em; line-height: 1;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .28), 0 4px 10px rgba(20, 8, 6, .3);
+  transition: transform .25s var(--spring);
+}
+.rok-admin .rok-brand:hover .rok-brand-mark { transform: rotate(-4deg) scale(1.04); }
+.rok-admin .rok-brand-text { display: flex; flex-direction: column; line-height: 1; gap: 3px; }
+.rok-admin .rok-brand-text strong {
+  font-family: var(--font-display); font-weight: 400; font-size: 15px; letter-spacing: .075em;
+  text-transform: uppercase; color: #FBF7F0; white-space: nowrap;
+}
+.rok-admin .rok-brand-text em {
+  font-family: var(--font-mono); font-style: normal; font-size: 8px; font-weight: 500;
+  letter-spacing: .2em; text-transform: uppercase; color: #EAB93E; white-space: nowrap;
+}
+
+.rok-admin .rok-tabs {
+  display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 12px;
+  background: rgba(24, 10, 8, .42); border: 1px solid rgba(251, 247, 240, .13);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .28); flex: 1 1 auto; justify-content: center; max-width: 620px; margin: 0 auto;
+}
+.rok-admin .rok-tab {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 36px; padding: 0 11px; border-radius: 9px; color: rgba(251, 247, 240, .74);
+  font-size: 12px; font-weight: 700; letter-spacing: .01em; white-space: nowrap; flex: 1 1 auto;
+  transition: color .22s ease; isolation: isolate;
+}
+.rok-admin .rok-tab:hover { color: #FBF7F0; }
+.rok-admin .rok-tab.is-active { color: #1E100B; }
+.rok-admin .rok-tab-pill {
+  position: absolute; inset: 0; z-index: -1; border-radius: 9px;
+  background: linear-gradient(180deg, #F4CA5E 0%, #EAB93E 48%, #DFA433 100%);
+  border: 1px solid #B98424; box-shadow: 0 5px 14px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 247, 218, .62);
+}
+.rok-admin .rok-tab svg { flex: none; }
+.rok-admin .rok-tab-label { line-height: 1; }
+.rok-admin .rok-tab-badge {
+  display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 1px;
+  border-radius: 999px; background: rgba(30, 16, 11, .28); color: #FBF7F0;
+  font-family: var(--font-mono); font-size: 9.5px; font-weight: 700;
+}
+.rok-admin .rok-tab.is-active .rok-tab-badge { background: #1E100B; color: #EAB93E; }
+
+.rok-admin .rok-tools { display: flex; align-items: center; gap: 8px; flex: none; margin-left: auto; }
+.rok-admin .rok-sync-wrap { position: relative; }
+.rok-admin .rok-sync-btn {
+  display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 11px;
+  border-radius: 9px; border: 1px solid rgba(251, 247, 240, .2); background: rgba(20, 8, 6, .32);
+  color: #FBF7F0; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.rok-admin .rok-sync-btn:hover, .rok-admin .rok-sync-btn.is-open { background: rgba(20, 8, 6, .52); border-color: rgba(234, 185, 62, .6); }
+.rok-admin .rok-sync-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none;
+  background: #EAB93E; box-shadow: 0 0 0 3px rgba(234, 185, 62, .2); animation: rok-breathe 2.4s ease-in-out infinite;
+}
+@keyframes rok-breathe { 0%, 100% { box-shadow: 0 0 0 2px rgba(234, 185, 62, .18); } 50% { box-shadow: 0 0 0 5px rgba(234, 185, 62, .06); } }
+.rok-admin .rok-sync-chev { transition: transform .22s ease; opacity: .8; }
+.rok-admin .rok-sync-btn.is-open .rok-sync-chev { transform: rotate(180deg); }
+
+.rok-admin .rok-guest-link {
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 11px;
+  border-radius: 9px; border: 1px solid transparent; color: #F3E4D2; font-size: 11.5px; font-weight: 600;
+  white-space: nowrap; transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.rok-admin .rok-guest-link:hover { background: rgba(251, 247, 240, .1); border-color: rgba(234, 185, 62, .32); color: #FBF7F0; }
+.rok-admin .rok-new-order {
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px 0 11px;
+  border-radius: 9px; background: linear-gradient(180deg, #F4CA5E 0%, #EAB93E 46%, #DFA433 100%);
+  color: #1E100B; border: 1px solid #B98424; font-size: 12px; font-weight: 800; letter-spacing: .01em;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 247, 218, .62); white-space: nowrap;
+  transition: transform .2s var(--ease), filter .2s ease;
+}
+.rok-admin .rok-new-order:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+/* Sync popover */
+.rok-admin .rok-pop {
+  position: absolute; top: calc(100% + 11px); right: 0; width: 306px; max-width: calc(100vw - 24px);
+  padding: 13px; border-radius: 14px; background: var(--pop-bg); color: var(--ink);
+  border: 1px solid var(--line-strong); box-shadow: var(--pop-shadow); z-index: 80;
+}
+.rok-admin .rok-pop::before {
+  content: ""; position: absolute; top: -6px; right: 26px; width: 10px; height: 10px; transform: rotate(45deg);
+  background: var(--pop-bg); border-left: 1px solid var(--line-strong); border-top: 1px solid var(--line-strong);
+}
+.rok-admin .rok-pop-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 1px 2px 9px; }
+.rok-admin .rok-pop-head span { font-family: var(--font-mono); font-size: 9px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.rok-admin .rok-pop-head b { display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; color: var(--gold-2); white-space: nowrap; }
+.rok-admin[data-theme="light"] .rok-pop-head b, .rok-admin [data-theme="light"] .rok-pop-head b { color: #7A520D; }
+.rok-admin .rok-pop-head b i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-2); display: inline-block; }
+.rok-admin .rok-pop-block { display: flex; flex-direction: column; gap: 6px; }
+.rok-admin .rok-pop-label { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: .03em; }
+.rok-admin .rok-theme-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 3px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); }
+.rok-admin .rok-theme-toggle button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 32px; padding: 0 8px;
+  border-radius: 7px; font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap;
+  transition: background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.rok-admin .rok-theme-toggle button:hover { color: var(--ink); }
+.rok-admin .rok-theme-toggle button.is-on { background: var(--accent-soft); color: var(--gold); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.rok-admin[data-theme="light"] .rok-theme-toggle button.is-on, .rok-admin [data-theme="light"] .rok-theme-toggle button.is-on { background: #780F14; color: #FBF7F0; box-shadow: 0 3px 8px rgba(86, 13, 17, .22); }
+.rok-admin .rok-pop-rule { height: 1px; background: var(--line-soft); margin: 11px 0 7px; }
+.rok-admin .rok-pop-item {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 8px; border-radius: 9px;
+  text-align: left; color: var(--ink); transition: background-color .18s ease;
+}
+.rok-admin .rok-pop-item:hover { background: var(--surface-3); }
+.rok-admin .rok-pop-item > svg { color: var(--gold-2); flex: none; }
+.rok-admin[data-theme="light"] .rok-pop-item > svg, .rok-admin [data-theme="light"] .rok-pop-item > svg { color: #8A6216; }
+.rok-admin .rok-pop-item span { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.rok-admin .rok-pop-item b { font-size: 12px; font-weight: 700; }
+.rok-admin .rok-pop-item small { font-size: 10.5px; color: var(--muted); line-height: 1.35; }
+.rok-admin .rok-pop-confirm { padding: 4px 6px 6px; display: flex; flex-direction: column; gap: 9px; }
+.rok-admin .rok-pop-confirm p { font-size: 11.5px; line-height: 1.5; color: var(--ink-2); }
+.rok-admin .rok-pop-confirm > div { display: flex; gap: 6px; }
+
+/* Ribbon */
+.rok-admin .rok-ribbon {
+  height: 32px; overflow: hidden; position: relative; z-index: 40;
+  background: linear-gradient(90deg, #4A0A0E 0%, #780F14 22%, #780F14 78%, #5A0D11 100%);
+  border-bottom: 1px solid rgba(234, 185, 62, .38); color: #F5E6D2;
+  box-shadow: inset 0 1px 0 rgba(251, 247, 240, .06), 0 4px 14px rgba(10, 3, 2, .22);
+}
+.rok-admin .rok-ribbon-track { display: flex; width: max-content; height: 32px; animation: rok-ticker 46s linear infinite; will-change: transform; }
+.rok-admin .rok-ribbon:hover .rok-ribbon-track { animation-play-state: paused; }
+.rok-admin .rok-ribbon-group { display: flex; align-items: center; height: 32px; flex: none; }
+.rok-admin .rok-ribbon-group span {
+  display: inline-flex; align-items: center; gap: 12px; height: 32px; padding: 0 0 0 24px; white-space: nowrap;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+  color: #F1DFC8; line-height: 32px;
+}
+.rok-admin .rok-ribbon-group span i { font-style: normal; color: #EAB93E; font-size: 9px; line-height: 1; }
+.rok-admin .rok-ribbon-group span:last-child::after { content: ""; width: 24px; display: inline-block; }
+@keyframes rok-ticker { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .rok-admin .rok-ribbon-track { animation-duration: 120s; }
+}
+
+/* Main + page heads */
+.rok-admin .rok-main { width: min(1440px, 100%); margin: 0 auto; padding: 26px clamp(14px, 2.6vw, 36px) 60px; }
+.rok-admin .rok-page { outline: none; }
+.rok-admin .rok-page-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.rok-admin .rok-page-head > div:first-child { min-width: 0; flex: 1 1 420px; }
+.rok-admin .rok-head-side { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.rok-admin .rok-shift-clock {
+  display: flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--gold-2);
+}
+.rok-admin[data-theme="light"] .rok-shift-clock, .rok-admin [data-theme="light"] .rok-shift-clock { color: #8A6216; }
+.rok-admin .rok-shift-clock div { display: flex; flex-direction: column; line-height: 1.15; }
+.rok-admin .rok-shift-clock small { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.rok-admin .rok-shift-clock b { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: var(--ink); letter-spacing: .02em; }
+
+/* ==========================================================================
+   Toasts, modal, drawer, scrim
+   ========================================================================== */
+.rok-admin .rok-toasts {
+  position: fixed; right: 18px; bottom: 18px; z-index: 200; display: flex; flex-direction: column; gap: 8px;
+  align-items: flex-end; pointer-events: none; max-width: min(380px, calc(100vw - 28px));
+}
+.rok-admin .rok-toast {
+  pointer-events: auto; padding: 11px 14px; border-radius: 11px; border: 1px solid rgba(234, 185, 62, .44);
+  background: #2A1610; color: #FBF7F0; font-size: 12px; font-weight: 600; line-height: 1.45;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(251, 247, 240, .08);
+  border-left: 3px solid #EAB93E;
+}
+.rok-admin .rok-toast.is-warn { border-left-color: #D86A5E; }
+.rok-admin .rok-scrim {
+  position: fixed; inset: 0; background: var(--scrim); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 90;
+}
+.rok-admin .rok-modal-panel {
+  position: fixed; z-index: 95; background: var(--surface-solid); border: 1px solid var(--line-strong);
+  box-shadow: 0 34px 80px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(251, 247, 240, .06);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.rok-admin .rok-modal-center {
+  inset: 0; margin: auto; width: min(640px, calc(100vw - 28px));
+  height: fit-content; max-height: min(86vh, 820px); border-radius: 18px;
+}
+.rok-admin .rok-modal-drawer {
+  top: 0; right: 0; bottom: 0; width: min(760px, 100vw); height: 100vh; border-radius: 18px 0 0 18px;
+  border-right: 0;
+}
+.rok-admin .rok-modal-panel.rok-modal-builder { width: min(1040px, 100vw); }
+.rok-admin .rok-modal-panel.rok-modal-ticket { width: min(940px, 100vw); }
+.rok-admin .rok-modal-panel.rok-modal-menu { width: min(960px, 100vw); }
+.rok-admin .rok-modal-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+  padding: 18px 20px 14px; border-bottom: 1px solid var(--line); flex: none;
+  background:
+    radial-gradient(420px 130px at 0% 0%, var(--crimson-soft), transparent 70%),
+    var(--surface-solid);
+}
+.rok-admin .rok-modal-kicker { font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); }
+.rok-admin[data-theme="light"] .rok-modal-kicker, .rok-admin [data-theme="light"] .rok-modal-kicker { color: #8A6216; }
+.rok-admin .rok-modal-title {
+  margin-top: 4px; font-family: var(--font-display); font-weight: 400; font-size: 27px; line-height: 1.06;
+  letter-spacing: .015em; text-transform: uppercase; color: var(--ink);
+}
+.rok-admin .rok-modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 18px 20px 22px; overscroll-behavior: contain; }
+.rok-admin .rok-modal-body::-webkit-scrollbar { width: 9px; }
+.rok-admin .rok-modal-body::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99px; border: 2px solid transparent; background-clip: padding-box; }
+
+/* ==========================================================================
+   Ringkasan (Overview)
+   ========================================================================== */
+.rok-admin .rok-overview { display: flex; flex-direction: column; }
+
+.rok-admin .rok-kpi-grid {
+  display: grid; grid-template-columns: minmax(0, 1.44fr) repeat(3, minmax(0, 1fr));
+  gap: 14px; align-items: stretch;
+}
+.rok-admin .rok-kpi {
+  display: flex; flex-direction: column; min-height: 248px; padding: 17px 18px 16px;
+}
+.rok-admin .rok-kpi-revenue {
+  color: #FBF7F0; border-color: rgba(234, 185, 62, .5);
+  background:
+    radial-gradient(360px 200px at 100% 0%, rgba(234, 185, 62, .24), transparent 68%),
+    repeating-linear-gradient(115deg, rgba(251, 247, 240, .035) 0 1px, transparent 1px 5px),
+    linear-gradient(145deg, #780F14 0%, #5E0C10 48%, #3D090B 100%);
+  box-shadow: 0 20px 44px rgba(50, 5, 8, .4), inset 0 1px 0 rgba(255, 239, 206, .16);
+}
+.rok-admin .rok-kpi-revenue::after {
+  content: ""; position: absolute; right: -38px; bottom: -48px; width: 170px; height: 170px; border-radius: 50%;
+  border: 1px solid rgba(234, 185, 62, .2); box-shadow: 0 0 0 14px rgba(234, 185, 62, .045), 0 0 0 28px rgba(234, 185, 62, .03);
+  pointer-events: none;
+}
+.rok-admin .rok-kpi-revenue > * { position: relative; z-index: 1; }
+.rok-admin .rok-kpi-revenue .rok-kicker { color: #F0C35C; }
+.rok-admin .rok-kpi-revenue .rok-chip-gold { background: rgba(30, 16, 11, .3); border-color: rgba(234, 185, 62, .46); color: #F6D27C; }
+.rok-admin .rok-kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 28px; }
+.rok-admin .rok-kpi-icon {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; flex: none;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--gold-2);
+}
+.rok-admin[data-theme="light"] .rok-kpi-icon, .rok-admin [data-theme="light"] .rok-kpi-icon { color: #8A6216; }
+.rok-admin .rok-kpi-big {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 5px; margin-top: 10px;
+  font-family: var(--font-mono); font-weight: 700; font-size: clamp(25px, 2.35vw, 34px);
+  line-height: 1.05; letter-spacing: -.055em; color: var(--ink); font-variant-numeric: tabular-nums;
+}
+.rok-admin .rok-kpi-big small {
+  font-family: var(--font-sans); font-weight: 600; font-size: 12px; letter-spacing: 0; color: var(--muted);
+}
+.rok-admin .rok-kpi-revenue .rok-kpi-big { font-size: clamp(29px, 2.8vw, 41px); color: #FBF7F0; text-shadow: 0 2px 12px rgba(0, 0, 0, .25); margin-top: 7px; }
+.rok-admin .rok-kpi-note { margin-top: 7px; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+.rok-admin .rok-kpi-revenue .rok-kpi-note { color: #E9D2B9; }
+.rok-admin .rok-target { margin-top: 11px; }
+.rok-admin .rok-target-bar { height: 7px; border-radius: 99px; background: rgba(30, 16, 11, .34); overflow: hidden; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .25); }
+.rok-admin .rok-target-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #E5A93B, #F6D374); box-shadow: 0 0 10px rgba(234, 185, 62, .35); }
+.rok-admin .rok-target-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 5px; font-family: var(--font-mono); font-size: 9.5px; color: #DCC3AA; }
+.rok-admin .rok-target-meta b { color: #F3CD72; font-weight: 700; }
+.rok-admin .rok-kpi-breakdown {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 11px; padding-top: 10px;
+  border-top: 1px solid rgba(234, 185, 62, .24);
+}
+.rok-admin .rok-kpi-breakdown div { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.rok-admin .rok-kpi-breakdown dt { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .08em; text-transform: uppercase; color: #D2B79C; }
+.rok-admin .rok-kpi-breakdown dd { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: #FBF7F0; white-space: nowrap; letter-spacing: -.02em; }
+.rok-admin .rok-kpi-spark { width: 100%; height: 30px; margin-top: auto; padding-top: 8px; opacity: .95; }
+
+.rok-admin .rok-kpi-status {
+  display: flex; flex-wrap: wrap; gap: 5px 10px; margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--line-soft);
+}
+.rok-admin .rok-kpi-status span { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.rok-admin .rok-kpi-status b { font-family: var(--font-mono); font-size: 11px; color: var(--ink); font-weight: 700; }
+.rok-admin .rok-kpi-status-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; }
+.rok-admin .rok-kpi-status-4 span { justify-content: space-between; border-bottom: 1px dashed var(--line-soft); padding-bottom: 3px; }
+.rok-admin .rok-kpi-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%;
+  margin-top: auto; padding-top: 11px; border-top: 1px solid var(--line-soft);
+  font-size: 11.5px; font-weight: 700; color: var(--gold-2); text-align: left;
+  transition: color .2s ease, gap .2s ease;
+}
+.rok-admin[data-theme="light"] .rok-kpi-link, .rok-admin [data-theme="light"] .rok-kpi-link { color: #7A1116; }
+.rok-admin .rok-kpi-link:hover { color: var(--gold); }
+.rok-admin[data-theme="light"] .rok-kpi-link:hover, .rok-admin [data-theme="light"] .rok-kpi-link:hover { color: #A3181E; }
+.rok-admin .rok-kpi-link svg { transition: transform .2s ease; flex: none; }
+.rok-admin .rok-kpi-link:hover svg { transform: translateX(3px); }
+.rok-admin .rok-kpi-revenue .rok-kpi-link { display: none; }
+
+.rok-admin .rok-occupancy { position: relative; width: 54px; height: 54px; flex: none; }
+.rok-admin .rok-occupancy svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.rok-admin .rok-occupancy-track { fill: none; stroke: var(--line); stroke-width: 5; }
+.rok-admin .rok-occupancy-arc { fill: none; stroke: #9BC53D; stroke-width: 5; stroke-linecap: round; transition: stroke-dasharray .6s var(--ease); }
+.rok-admin .rok-occupancy b {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--ink); letter-spacing: -.03em;
+}
+.rok-admin .rok-zone-bars { display: flex; flex-direction: column; gap: 6px; margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--line-soft); }
+.rok-admin .rok-zone-bars > div { display: grid; grid-template-columns: 48px 1fr 32px; align-items: center; gap: 8px; }
+.rok-admin .rok-zone-bars span { font-family: var(--font-mono); font-size: 9px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.rok-admin .rok-zone-bars > div > div { height: 5px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.rok-admin .rok-zone-bars i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #B98424, #EAB93E); }
+.rok-admin .rok-zone-bars b { font-family: var(--font-mono); font-size: 9.5px; text-align: right; color: var(--ink-2); font-weight: 600; }
+
+/* ---------- Mini Lazy Susan ---------- */
+.rok-admin .rok-ov-row1 {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, .94fr);
+  gap: 14px; margin-top: 14px; align-items: stretch;
+}
+.rok-admin .rok-ls-card { display: flex; flex-direction: column; min-width: 0; }
+.rok-admin .rok-ls-stage {
+  display: flex; align-items: center; gap: 10px; padding: 12px 18px 8px; flex: 1; min-width: 0;
+}
+.rok-admin .rok-ls-wheel {
+  position: relative; width: 252px; height: 252px; flex: none; margin: 0 auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, rgba(234, 185, 62, .1), transparent 58%);
+}
+.rok-admin .rok-ls-rings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rok-admin .rok-ls-ring-outer { fill: none; stroke: var(--line-strong); stroke-width: 1.2; }
+.rok-admin .rok-ls-ring-dash { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 5; }
+.rok-admin .rok-ls-ring-hub { fill: var(--surface-solid); stroke: var(--line-strong); stroke-width: 1.2; }
+.rok-admin .rok-ls-ring-lime { fill: none; stroke: #9BC53D; stroke-width: 3.2; stroke-linecap: round; transform-origin: 140px 140px; transform: rotate(-90deg); }
+.rok-admin .rok-ls-plate {
+  position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 2px;
+  border-radius: 50%; border: 2px solid var(--line); background: var(--surface-solid); z-index: 2;
+  transform: rotate(var(--a)) translateY(calc(-1 * var(--ls-r, 96px)));
+  transition: border-color .22s ease, box-shadow .22s ease, filter .22s ease, z-index 0s;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, .3);
+}
+.rok-admin .rok-ls-plate:hover { border-color: var(--gold); filter: brightness(1.06); }
+.rok-admin .rok-ls-plate.is-active {
+  border-color: #9BC53D; z-index: 4; filter: brightness(1.08);
+  box-shadow: 0 0 0 2px #9BC53D, 0 0 0 5px rgba(155, 197, 61, .18), 0 8px 18px rgba(0, 0, 0, .36);
+}
+.rok-admin .rok-ls-plate img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; pointer-events: none; }
+.rok-admin .rok-ls-plate-rank {
+  position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 19px; height: 19px;
+  border-radius: 50%; background: #1E100B; border: 1px solid #EAB93E; color: #EAB93E;
+  font-family: var(--font-mono); font-size: 9px; font-weight: 700; line-height: 1;
+}
+.rok-admin .rok-ls-plate.is-active .rok-ls-plate-rank { background: #9BC53D; border-color: #1E100B; color: #1E100B; }
+.rok-admin .rok-ls-hub {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 112px; height: 112px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  text-align: center; padding: 10px; pointer-events: none; z-index: 1;
+}
+.rok-admin .rok-ls-hub-kicker { font-family: var(--font-mono); font-size: 8px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); }
+.rok-admin[data-theme="light"] .rok-ls-hub-kicker, .rok-admin [data-theme="light"] .rok-ls-hub-kicker { color: #8A6216; }
+.rok-admin .rok-ls-hub strong {
+  font-family: var(--font-serif); font-style: italic; font-weight: 600; font-size: 14.5px; line-height: 1.12;
+  color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.rok-admin .rok-ls-hub b { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--gold-2); letter-spacing: -.02em; }
+.rok-admin[data-theme="light"] .rok-ls-hub b, .rok-admin [data-theme="light"] .rok-ls-hub b { color: #7A1116; }
+
+.rok-admin .rok-ls-list { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.rok-admin .rok-ls-row {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 6px; border-radius: 8px;
+  border: 1px solid transparent; text-align: left; transition: background-color .18s ease, border-color .18s ease;
+}
+.rok-admin .rok-ls-row:hover { background: var(--surface-3); }
+.rok-admin .rok-ls-row.is-active { background: var(--accent-soft); border-color: var(--line-strong); }
+.rok-admin .rok-ls-row-rank { width: 14px; flex: none; font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; color: var(--muted); text-align: center; }
+.rok-admin .rok-ls-row.is-active .rok-ls-row-rank { color: var(--gold); }
+.rok-admin .rok-ls-row img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; flex: none; background: var(--menu-thumb-bg); border: 1px solid var(--line); }
+.rok-admin .rok-ls-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.rok-admin .rok-ls-row-name {
+  font-size: 10.5px; font-weight: 600; color: var(--ink-2); line-height: 1.22;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.rok-admin .rok-ls-row-bar { display: block; height: 3px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.rok-admin .rok-ls-row-bar i { display: block; height: 100%; border-radius: 99px; background: var(--line-strong); transition: width .4s var(--ease); }
+.rok-admin .rok-ls-row.is-active .rok-ls-row-bar i { background: linear-gradient(90deg, #E5A93B, #F3C858); }
+.rok-admin .rok-ls-row-num { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; flex: none; line-height: 1.15; }
+.rok-admin .rok-ls-row-num b { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--ink); }
+.rok-admin .rok-ls-row-num small { font-family: var(--font-mono); font-size: 8px; color: var(--muted); letter-spacing: -.03em; }
+.rok-admin .rok-ls-foot {
+  padding: 10px 20px 14px; border-top: 1px solid var(--line-soft); margin-top: 4px;
+  font-size: 10.5px; line-height: 1.5; color: var(--muted);
+}
+
+/* Lazy Susan preview (Menu drawer) */
+.rok-admin .rok-ls-preview {
+  border-radius: 16px; border: 1px solid var(--line-strong); overflow: hidden; padding: 16px;
+  background:
+    radial-gradient(280px 200px at 50% 28%, color-mix(in srgb, var(--ls-theme, #560D11) 72%, transparent), transparent 72%),
+    linear-gradient(165deg, var(--ls-theme, #560D11) 0%, #2A120C 64%, #1E100B 100%);
+  color: #FBF7F0; box-shadow: 0 18px 34px rgba(40, 12, 6, .32), inset 0 1px 0 rgba(255, 239, 206, .14);
+}
+.rok-admin .rok-ls-preview .rok-kicker { color: #F0C35C; }
+.rok-admin .rok-ls-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rok-admin .rok-ls-station {
+  font-family: var(--font-mono); font-size: 9px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  padding: 3px 7px; border-radius: 6px; border: 1px solid rgba(234, 185, 62, .4); color: #F0C35C; background: rgba(30, 16, 11, .35);
+}
+.rok-admin .rok-ls-preview-stage { display: grid; place-items: center; padding: 16px 0 8px; }
+.rok-admin .rok-ls-preview-wheel {
+  position: relative; width: 206px; height: 206px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 40%, rgba(251, 247, 240, .12), rgba(30, 16, 11, .34) 68%);
+  box-shadow: inset 0 0 0 1px rgba(234, 185, 62, .45), inset 0 0 0 12px rgba(30, 16, 11, .22), inset 0 0 0 13px rgba(234, 185, 62, .2), 0 14px 30px rgba(0, 0, 0, .35);
+}
+.rok-admin .rok-ls-preview-arc {
+  position: absolute; inset: 9px; border-radius: 50%; border: 2px dashed rgba(234, 185, 62, .5);
+  animation: rok-spin 28s linear infinite;
+}
+@keyframes rok-spin { to { transform: rotate(360deg); } }
+.rok-admin .rok-ls-preview-dots {
+  position: absolute; inset: -6px; border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 0%, #EAB93E 0 3px, transparent 3.5px),
+    radial-gradient(circle at 93% 25%, #EAB93E 0 3px, transparent 3.5px),
+    radial-gradient(circle at 93% 75%, #EAB93E 0 3px, transparent 3.5px),
+    radial-gradient(circle at 50% 100%, #EAB93E 0 3px, transparent 3.5px),
+    radial-gradient(circle at 7% 75%, #EAB93E 0 3px, transparent 3.5px),
+    radial-gradient(circle at 7% 25%, #EAB93E 0 3px, transparent 3.5px);
+  opacity: .85;
+}
+.rok-admin .rok-ls-preview-plate {
+  position: relative; z-index: 1; width: 150px; height: 150px; border-radius: 50%; object-fit: cover;
+  border: 3px solid #EAB93E; background: #1E100B;
+  box-shadow: 0 0 0 6px rgba(30, 16, 11, .35), 0 0 0 8px rgba(234, 185, 62, .32), 0 16px 26px rgba(0, 0, 0, .44);
+}
+.rok-admin .rok-ls-preview-copy { display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; padding: 6px 4px 0; }
+.rok-admin .rok-ls-preview-copy strong { font-family: var(--font-serif); font-style: italic; font-weight: 600; font-size: 21px; line-height: 1.18; color: #FBF7F0; }
+.rok-admin .rok-ls-preview-copy span { font-size: 11px; line-height: 1.45; color: #E4CEB6; max-width: 260px; }
+.rok-admin .rok-ls-preview-copy b { margin-top: 5px; font-family: var(--font-mono); font-size: 15px; font-weight: 700; letter-spacing: -.03em; color: #F0C35C; }
+.rok-admin .rok-ls-preview-note { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(234, 185, 62, .26); font-size: 10.5px; line-height: 1.5; color: #D7BFA6; text-align: center; }
+
+/* ---------- FIRE & STEAM slider ---------- */
+.rok-admin .rok-station { display: flex; flex-direction: column; min-width: 0; }
+.rok-admin .rok-split {
+  position: relative; height: 228px; flex: 1 1 auto; min-height: 210px; margin: 12px 18px 0;
+  border-radius: 14px; overflow: hidden; background: #1E100B; isolation: isolate;
+  box-shadow: inset 0 0 0 1px rgba(234, 185, 62, .25), 0 12px 26px rgba(0, 0, 0, .26);
+}
+.rok-admin .rok-split:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
+.rok-admin .rok-split-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; user-select: none; }
+.rok-admin .rok-split-wok { clip-path: inset(0 calc(100% - var(--split, 56%)) 0 0); }
+.rok-admin .rok-split-steam { clip-path: inset(0 0 0 var(--split, 56%)); }
+.rok-admin .rok-split-tint {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 9, 6, .36) 0%, transparent 34%, transparent 58%, rgba(20, 9, 6, .76) 100%);
+}
+.rok-admin .rok-split-label {
+  position: absolute; top: 12px; z-index: 3; display: flex; flex-direction: column; gap: 1px; padding: 7px 9px;
+  border-radius: 9px; background: rgba(22, 10, 7, .68); border: 1px solid rgba(234, 185, 62, .34);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); pointer-events: none; max-width: 44%;
+}
+.rok-admin .rok-split-label-left { left: 12px; }
+.rok-admin .rok-split-label-right { right: 12px; text-align: right; align-items: flex-end; }
+.rok-admin .rok-split-temp { font-family: var(--font-mono); font-size: 9px; font-weight: 700; letter-spacing: .08em; color: #EAB93E; }
+.rok-admin .rok-split-name { font-family: var(--font-display); font-weight: 400; font-size: 16px; letter-spacing: .03em; text-transform: uppercase; color: #FBF7F0; line-height: 1.1; }
+.rok-admin .rok-split-label b { font-family: var(--font-mono); font-size: 9.5px; font-weight: 500; color: #E6D1B9; white-space: nowrap; }
+.rok-admin .rok-split-divider { position: absolute; top: 0; bottom: 0; left: var(--split, 56%); width: 2px; margin-left: -1px; background: #EAB93E; z-index: 4; pointer-events: none; box-shadow: 0 0 0 1px rgba(30, 16, 11, .25); }
+.rok-admin .rok-split-handle {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(180deg, #F3C858, #E5A93B);
+  color: #1E100B; border: 2px solid #FFF3D0; box-shadow: 0 6px 16px rgba(0, 0, 0, .42);
+}
+.rok-admin .rok-split-range {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; z-index: 5;
+  appearance: none; -webkit-appearance: none; background: transparent;
+}
+.rok-admin .rok-split-range::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 44px; height: 100%; cursor: ew-resize; }
+.rok-admin .rok-split-range::-moz-range-thumb { width: 44px; height: 240px; border: 0; cursor: ew-resize; }
+.rok-admin .rok-station-foot {
+  display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 8px;
+  padding: 12px 18px 14px;
+}
+.rok-admin .rok-station-foot > div { display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.rok-admin .rok-station-foot b { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--ink); margin-left: 2px; }
+
+/* ---------- Thermal receipt & 3D flip ---------- */
+.rok-admin .rok-ov-receipt { display: flex; flex-direction: column; min-width: 0; }
+.rok-admin .rok-ticket-tabs {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(40px, 1fr)); gap: 4px; padding: 11px 12px 0;
+}
+.rok-admin .rok-ticket-tab {
+  min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 5px 2px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2);
+  color: var(--ink-2); transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+}
+.rok-admin .rok-ticket-tab b { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; line-height: 1.2; }
+.rok-admin .rok-ticket-tab small { font-size: 8.5px; font-weight: 600; color: var(--muted); line-height: 1.2; }
+.rok-admin .rok-ticket-tab:hover { border-color: var(--line-strong); }
+.rok-admin .rok-ticket-tab.is-active { background: var(--accent-soft); border-color: var(--gold); color: var(--gold); }
+.rok-admin[data-theme="light"] .rok-ticket-tab.is-active, .rok-admin [data-theme="light"] .rok-ticket-tab.is-active { color: #7A1116; }
+.rok-admin .rok-ticket-tab.is-active small { color: inherit; opacity: .8; }
+.rok-admin .rok-receipt-stage { padding: 10px 12px 2px; display: flex; justify-content: center; flex: 1 1 auto; }
+.rok-admin .rok-thermal-wrap { width: 100%; max-width: 292px; }
+.rok-admin .rok-flip-scene { perspective: 1500px; width: 100%; }
+.rok-admin .rok-flip-card {
+  display: grid; width: 100%; transform-style: preserve-3d;
+  transition: transform .72s cubic-bezier(.22, 1, .36, 1);
+}
+.rok-admin .rok-flip-card.is-flipped { transform: rotateY(180deg); }
+.rok-admin .rok-flip-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; min-width: 0; }
+.rok-admin .rok-flip-back { transform: rotateY(180deg); }
+.rok-admin .rok-thermal-paper {
+  position: relative; width: 100%; padding: 18px 15px 20px; color: #1E100B;
+  background:
+    repeating-linear-gradient(0deg, rgba(86, 45, 20, .024) 0 1px, transparent 1px 3px),
+    #FBF7F0;
+  font-family: var(--font-mono); font-size: 9.5px; line-height: 1.45; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .34));
+}
+.rok-admin .rok-thermal-roll { display: flex; justify-content: center; gap: 10px; margin-bottom: 7px; color: rgba(120, 15, 20, .52); font-size: 7px; line-height: 1; }
+.rok-admin .rok-thermal-brand { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.rok-admin .rok-thermal-seal {
+  display: grid; place-items: center; width: 29px; height: 29px; border-radius: 50%; margin-bottom: 3px;
+  background: #780F14; border: 1.5px solid #EAB93E; color: #EAB93E; font-family: var(--font-serif); font-weight: 800; font-size: 11px; letter-spacing: -.04em;
+}
+.rok-admin .rok-thermal-brand strong { font-family: var(--font-display); font-weight: 400; font-size: 17px; letter-spacing: .07em; line-height: 1.05; color: #1E100B; }
+.rok-admin .rok-thermal-brand small { font-family: var(--font-mono); font-size: 7.5px; font-weight: 600; letter-spacing: .12em; color: #7A6552; }
+.rok-admin .rok-thermal-rule { border-top: 1px dashed rgba(30, 16, 11, .34); margin: 8px 0; }
+.rok-admin .rok-thermal-table { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 10px; }
+.rok-admin .rok-thermal-table span { font-weight: 700; letter-spacing: .04em; color: #560D11; }
+.rok-admin .rok-thermal-table b { font-weight: 600; font-size: 9.5px; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rok-admin .rok-thermal-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; margin-top: 6px; }
+.rok-admin .rok-thermal-meta > div { display: flex; justify-content: space-between; gap: 5px; min-width: 0; }
+.rok-admin .rok-thermal-meta dt { color: #7A6552; flex: none; font-size: 8.5px; }
+.rok-admin .rok-thermal-meta dd { font-weight: 600; font-size: 8.5px; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rok-admin .rok-thermal-items { display: flex; flex-direction: column; gap: 4px; }
+.rok-admin .rok-thermal-items li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 4px; align-items: baseline; }
+.rok-admin .rok-thermal-qty { font-weight: 700; color: #780F14; }
+.rok-admin .rok-thermal-name { min-width: 0; overflow-wrap: anywhere; }
+.rok-admin .rok-thermal-amt { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rok-admin .rok-thermal-totals { display: flex; flex-direction: column; gap: 2px; }
+.rok-admin .rok-thermal-totals > div { display: flex; justify-content: space-between; gap: 8px; }
+.rok-admin .rok-thermal-totals dt { color: #57463A; }
+.rok-admin .rok-thermal-totals dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+.rok-admin .rok-thermal-totals .is-grand { margin-top: 4px; padding-top: 5px; border-top: 1.5px solid #1E100B; font-size: 11.5px; }
+.rok-admin .rok-thermal-totals .is-grand dt { color: #1E100B; font-weight: 700; }
+.rok-admin .rok-thermal-totals .is-grand dd { font-weight: 700; color: #780F14; }
+.rok-admin .rok-thermal-pay { display: flex; justify-content: space-between; gap: 8px; font-size: 9px; font-weight: 600; }
+.rok-admin .rok-thermal-pay b { color: #780F14; }
+.rok-admin .rok-thermal-foot { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 8px; text-align: center; }
+.rok-admin .rok-thermal-foot strong { font-size: 8.5px; letter-spacing: .1em; color: #1E100B; }
+.rok-admin .rok-thermal-foot span { font-size: 7.5px; color: #7A6552; letter-spacing: .04em; }
+.rok-admin .rok-thermal-controls { display: flex; align-items: center; justify-content: center; gap: 9px; padding-top: 8px; flex-wrap: wrap; }
+.rok-admin .rok-thermal-hint { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* Kitchen side of the receipt */
+.rok-admin .rok-kitchen-paper { background: repeating-linear-gradient(0deg, rgba(86, 45, 20, .03) 0 1px, transparent 1px 3px), #F2E8D7; }
+.rok-admin .rok-kitchen-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.rok-admin .rok-kitchen-head > div { display: flex; flex-direction: column; gap: 1px; }
+.rok-admin .rok-kitchen-head span:first-child { font-size: 8px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #780F14; }
+.rok-admin .rok-kitchen-head strong { font-family: var(--font-display); font-weight: 400; font-size: 25px; line-height: 1; letter-spacing: .02em; color: #1E100B; }
+.rok-admin .rok-kitchen-station {
+  padding: 3px 7px; border-radius: 5px; background: #1E100B; color: #EAB93E; font-size: 8.5px; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+}
+.rok-admin .rok-kitchen-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 7px; font-size: 9px; }
+.rok-admin .rok-kitchen-meta b { letter-spacing: .04em; color: #560D11; }
+.rok-admin .rok-kitchen-meta span { display: inline-flex; align-items: center; gap: 4px; color: #57463A; }
+.rok-admin .rok-kitchen-guest { font-size: 10px; font-weight: 700; margin-bottom: 6px; }
+.rok-admin .rok-kitchen-guest span { font-weight: 500; color: #7A6552; }
+.rok-admin .rok-kitchen-items { display: flex; flex-direction: column; gap: 7px; }
+.rok-admin .rok-kitchen-items li { display: grid; grid-template-columns: 9px 20px minmax(0, 1fr); gap: 5px; align-items: start; }
+.rok-admin .rok-kitchen-items i { width: 8px; height: 8px; margin-top: 3px; border: 1.2px solid #1E100B; border-radius: 2px; }
+.rok-admin .rok-kitchen-items b { font-size: 11px; color: #780F14; line-height: 1.35; }
+.rok-admin .rok-kitchen-items span { font-size: 10px; font-weight: 600; line-height: 1.3; display: flex; flex-direction: column; gap: 2px; }
+.rok-admin .rok-kitchen-items small { font-size: 8px; font-weight: 500; color: #7A6552; }
+.rok-admin .rok-kitchen-note { margin-top: 9px; padding: 7px 8px; border: 1px dashed rgba(86, 13, 17, .34); border-radius: 5px; background: rgba(251, 247, 240, .5); }
+.rok-admin .rok-kitchen-note span { font-size: 7.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #780F14; }
+.rok-admin .rok-kitchen-note p { margin-top: 2px; font-family: var(--font-sans); font-size: 10px; line-height: 1.4; font-weight: 600; color: #1E100B; }
+.rok-admin .rok-kitchen-check { display: flex; justify-content: space-between; gap: 5px; margin-top: 9px; padding-top: 7px; border-top: 1px dashed rgba(30, 16, 11, .3); }
+.rok-admin .rok-kitchen-check span { display: inline-flex; align-items: center; gap: 4px; font-size: 7.5px; font-weight: 600; color: #3D2619; white-space: nowrap; }
+.rok-admin .rok-kitchen-check i { width: 7px; height: 7px; border: 1px solid #1E100B; border-radius: 1.5px; }
+.rok-admin .rok-kitchen-foot { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 8px; font-size: 7.5px; color: #7A6552; text-align: center; }
+
+.rok-admin .rok-ticket-meta { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 8px; padding: 6px 16px 0; }
+.rok-admin .rok-ticket-station { font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; color: var(--ink-2); }
+.rok-admin .rok-ticket-table { font-family: var(--font-mono); font-size: 9.5px; color: var(--muted); }
+.rok-admin .rok-ticket-actions { display: flex; gap: 7px; padding: 10px 18px 0; }
+.rok-admin .rok-ticket-caption {
+  padding: 8px 18px 14px; font-size: 10.5px; line-height: 1.45; color: var(--muted); text-align: center;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* ---------- MEJA LIVE + activity ---------- */
+.rok-admin .rok-ov-row2 {
+  display: grid; grid-template-columns: minmax(0, 1fr) 316px; gap: 14px; margin-top: 14px; align-items: start;
+}
+.rok-admin .rok-live-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; font-size: 10.5px; color: var(--muted); }
+.rok-admin .rok-live-legend > span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.rok-admin .rok-live-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; padding: 14px 20px 0; }
+.rok-admin .rok-live-card {
+  display: flex; align-items: center; gap: 10px; min-width: 0; padding: 9px 10px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--surface-2); text-align: left;
+  transition: border-color .2s ease, background-color .2s ease, transform .2s var(--ease), box-shadow .2s ease;
+}
+.rok-admin .rok-live-card:hover { border-color: var(--line-strong); transform: translateY(-1px); box-shadow: var(--shadow-soft); }
+.rok-admin .rok-live-card.is-selected { border-color: var(--gold); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.rok-admin .rok-table-ring {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; flex: none;
+  width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--line);
+  background: var(--surface-2); line-height: 1;
+}
+.rok-admin .rok-table-ring b { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--ink); letter-spacing: -.03em; }
+.rok-admin .rok-table-ring small { font-family: var(--font-mono); font-size: 6.8px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.rok-admin .rok-table-ring-terisi, .rok-admin .rok-table-ring-bill {
+  border: 2px solid #9BC53D; background: rgba(30, 16, 11, .34);
+  box-shadow: 0 0 0 3px rgba(155, 197, 61, .13);
+}
+.rok-admin[data-theme="light"] .rok-table-ring-terisi, .rok-admin[data-theme="light"] .rok-table-ring-bill,
+.rok-admin [data-theme="light"] .rok-table-ring-terisi, .rok-admin [data-theme="light"] .rok-table-ring-bill { background: rgba(155, 197, 61, .12); }
+.rok-admin .rok-table-ring-terisi small, .rok-admin .rok-table-ring-bill small { color: var(--ink-2); }
+.rok-admin .rok-table-ring-reserved { border: 1.5px solid var(--gold-2); background: var(--accent-soft); }
+.rok-admin .rok-table-ring-kosong { border: 1.5px dashed var(--line-strong); background: transparent; opacity: .8; }
+.rok-admin .rok-live-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.rok-admin .rok-live-top { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.rok-admin .rok-live-top > b { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.rok-admin .rok-live-top .rok-status { min-height: 17px; padding: 1px 5px; font-size: 7.5px; border-radius: 4px; }
+.rok-admin .rok-live-guest { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rok-admin .rok-live-foot { display: flex; align-items: center; justify-content: space-between; gap: 5px; margin-top: 1px; }
+.rok-admin .rok-live-foot > span { font-family: var(--font-mono); font-size: 8.8px; font-weight: 600; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rok-admin .rok-live-foot em { font-family: var(--font-mono); font-style: normal; font-size: 7.5px; font-weight: 600; color: var(--gold-2); letter-spacing: .03em; white-space: nowrap; }
+.rok-admin[data-theme="light"] .rok-live-foot em, .rok-admin [data-theme="light"] .rok-live-foot em { color: #8A6216; }
+.rok-admin .rok-live-thumb { width: 42px; height: 42px; border-radius: 9px; object-fit: cover; flex: none; background: var(--menu-thumb-bg); border: 1px solid var(--line); }
+.rok-admin .rok-live-note {
+  display: flex; align-items: flex-start; gap: 6px; margin: 14px 20px 16px; padding-top: 11px; border-top: 1px solid var(--line-soft);
+  font-size: 10.5px; line-height: 1.5; color: var(--muted);
+}
+.rok-admin .rok-live-note .rok-dot { margin-top: 4px; }
+
+.rok-admin .rok-activity { display: flex; flex-direction: column; }
+.rok-admin .rok-activity-list { padding: 10px 20px 0; }
+.rok-admin .rok-activity-list li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line-soft); align-items: start; }
+.rok-admin .rok-activity-list li:last-child { border-bottom: 0; }
+.rok-admin .rok-activity-list time { font-family: var(--font-mono); font-size: 9px; font-weight: 600; color: var(--gold-2); padding-top: 1px; }
+.rok-admin[data-theme="light"] .rok-activity-list time, .rok-admin [data-theme="light"] .rok-activity-list time { color: #8A6216; }
+.rok-admin .rok-activity-list span { font-size: 11px; line-height: 1.48; color: var(--ink-2); }
+.rok-admin .rok-activity-foot { margin-top: auto; padding: 11px 20px 14px; border-top: 1px solid var(--line-soft); display: flex; flex-direction: column; gap: 5px; }
+.rok-admin .rok-activity-foot span { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 600; color: var(--ink-2); }
+.rok-admin .rok-activity-foot small { font-size: 9.5px; line-height: 1.45; color: var(--muted); }
+
+/* ==========================================================================
+   Meja & Struk — floor, zones, queue lanes, drawers, order builder
+   ========================================================================== */
+.rok-admin .rok-floor-page { display: flex; flex-direction: column; }
+.rok-admin .rok-head-stat {
+  display: flex; flex-direction: column; justify-content: center; gap: 1px; min-height: 44px; padding: 5px 12px;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2);
+}
+.rok-admin .rok-head-stat span {
+  font-family: var(--font-mono); font-size: 8px; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted); line-height: 1.3;
+}
+.rok-admin .rok-head-stat b {
+  font-family: var(--font-mono); font-size: 17px; font-weight: 700; color: var(--ink);
+  letter-spacing: -.04em; line-height: 1.1; white-space: nowrap;
+}
+.rok-admin .rok-head-stat b small { font-size: 10px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+
+/* ---------- Zone photo filter ---------- */
+.rok-admin .rok-zone-filter {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px;
+}
+.rok-admin .rok-zone-chip {
+  position: relative; display: flex; align-items: flex-end; height: 92px; border-radius: 14px;
+  overflow: hidden; border: 1px solid var(--line); background: #1E100B; text-align: left;
+  box-shadow: var(--shadow-soft); padding: 0; isolation: isolate;
+  transition: transform .22s var(--ease), border-color .2s ease, box-shadow .22s ease;
+}
+.rok-admin .rok-zone-chip img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;
+  filter: saturate(.92) brightness(.78); transition: transform .6s var(--ease), filter .3s ease;
+}
+.rok-admin .rok-zone-chip::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 9, 6, .02) 0%, rgba(20, 9, 6, .42) 46%, rgba(20, 9, 6, .93) 100%);
+}
+.rok-admin .rok-zone-chip:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+.rok-admin .rok-zone-chip:hover img { transform: scale(1.06); filter: saturate(1) brightness(.86); }
+.rok-admin .rok-zone-chip.is-active {
+  border-color: #EAB93E;
+  box-shadow: 0 0 0 2px rgba(234, 185, 62, .38), 0 12px 24px rgba(0, 0, 0, .28);
+}
+.rok-admin .rok-zone-chip.is-active::before {
+  content: ""; position: absolute; top: 9px; right: 9px; width: 9px; height: 9px; border-radius: 50%;
+  background: #EAB93E; box-shadow: 0 0 0 3px rgba(30, 16, 11, .55), 0 0 0 4px rgba(234, 185, 62, .5); z-index: 2;
+}
+.rok-admin .rok-zone-chip-copy {
+  position: relative; z-index: 1; display: flex; flex-direction: column; gap: 2px;
+  padding: 10px 12px; width: 100%; min-width: 0; color: #FBF7F0;
+}
+.rok-admin .rok-zone-chip-copy b {
+  font-family: var(--font-display); font-weight: 400; font-size: 18px; line-height: 1.08;
+  letter-spacing: .02em; text-transform: uppercase; color: #FBF7F0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rok-admin .rok-zone-chip-copy small {
+  font-family: var(--font-mono); font-size: 8.8px; font-weight: 500; letter-spacing: .02em;
+  color: #E7D3BC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.4;
+}
+.rok-admin .rok-zone-chip-all {
+  background:
+    radial-gradient(circle at 104% -8%, transparent 0 46px, rgba(234, 185, 62, .34) 47px 48px, transparent 49px 60px, rgba(234, 185, 62, .12) 61px 62px, transparent 63px),
+    radial-gradient(220px 120px at 100% 0%, rgba(234, 185, 62, .24), transparent 70%),
+    repeating-linear-gradient(115deg, rgba(251, 247, 240, .045) 0 1px, transparent 1px 6px),
+    linear-gradient(140deg, #780F14 0%, #5A0D11 55%, #3D090B 100%);
+  border-color: rgba(234, 185, 62, .42);
+}
+.rok-admin .rok-zone-chip-all::after {
+  background: linear-gradient(180deg, transparent 40%, rgba(20, 9, 6, .45) 100%);
+}
+.rok-admin .rok-zone-chip-all .rok-zone-chip-copy b { color: #FBF7F0; }
+.rok-admin .rok-zone-chip-all .rok-zone-chip-copy small { color: #F0C35C; }
+
+/* ---------- Zone floor cards ---------- */
+.rok-admin .rok-floor-zones {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch;
+}
+.rok-admin .rok-zone { display: flex; flex-direction: column; min-width: 0; }
+.rok-admin .rok-zone-photo { position: relative; height: 148px; flex: none; overflow: hidden; background: #1E100B; }
+.rok-admin .rok-zone-photo img {
+  width: 100%; height: 100%; object-fit: cover; filter: saturate(.95) contrast(1.02);
+  transition: transform .7s var(--ease);
+}
+.rok-admin .rok-zone:hover .rok-zone-photo img { transform: scale(1.035); }
+.rok-admin .rok-zone-photo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 9, 6, .08) 0%, rgba(20, 9, 6, .22) 42%, rgba(20, 9, 6, .92) 100%);
+}
+.rok-admin .rok-zone-photo-copy { position: absolute; left: 16px; right: 16px; bottom: 11px; z-index: 1; color: #FBF7F0; }
+.rok-admin .rok-zone-photo-copy .rok-kicker {
+  color: #F0C35C; font-size: 8.5px; letter-spacing: .16em;
+}
+.rok-admin .rok-zone-photo-copy h3 {
+  margin-top: 2px; font-family: var(--font-display); font-weight: 400; font-size: 25px; line-height: 1.04;
+  letter-spacing: .02em; text-transform: uppercase; color: #FBF7F0; text-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+}
+.rok-admin .rok-zone-photo-copy p { margin-top: 3px; font-size: 10.5px; font-weight: 500; color: #E7D3BC; }
+.rok-admin .rok-zone-tables {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 13px 14px 15px;
+}
+
+.rok-admin .rok-table-tile {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto;
+  column-gap: 9px; align-items: center; min-width: 0; padding: 8px 9px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--surface-2); text-align: left;
+  transition: transform .2s var(--ease), border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.rok-admin .rok-table-tile:hover {
+  transform: translateY(-1px); border-color: var(--line-strong); background: var(--surface-3);
+  box-shadow: var(--shadow-soft);
+}
+.rok-admin .rok-table-tile .rok-table-ring { grid-row: 1 / span 2; }
+.rok-admin .rok-table-guest {
+  align-self: end; font-size: 11.5px; font-weight: 700; color: var(--ink); line-height: 1.3;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rok-admin .rok-table-sub {
+  align-self: start; font-family: var(--font-mono); font-size: 8.6px; font-weight: 500; color: var(--muted);
+  line-height: 1.35; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rok-admin .rok-table-tile.is-kosong { border-style: dashed; background: transparent; }
+.rok-admin .rok-table-tile.is-kosong .rok-table-guest { color: var(--muted); font-weight: 600; }
+.rok-admin .rok-table-tile.is-terisi,
+.rok-admin .rok-table-tile.is-bill { border-color: var(--line-strong); }
+.rok-admin .rok-table-tile.is-bill {
+  background: linear-gradient(160deg, var(--accent-soft), var(--surface-2) 70%);
+}
+.rok-admin .rok-table-tile.is-reserved { background: var(--surface-2); border-color: rgba(234, 185, 62, .4); }
+.rok-admin[data-theme="light"] .rok-table-tile.is-reserved,
+.rok-admin [data-theme="light"] .rok-table-tile.is-reserved { border-color: rgba(138, 98, 22, .42); }
+.rok-admin .rok-table-tile.is-kosong .rok-table-ring { border-style: dashed; opacity: .82; }
+
+/* Table ring states inside floor tiles (same colour language as overview rings) */
+.rok-admin .rok-table-tile.is-terisi .rok-table-ring,
+.rok-admin .rok-table-tile.is-bill .rok-table-ring {
+  border: 2px solid #9BC53D; background: rgba(30, 16, 11, .34); box-shadow: 0 0 0 3px rgba(155, 197, 61, .13);
+}
+.rok-admin[data-theme="light"] .rok-table-tile.is-terisi .rok-table-ring,
+.rok-admin[data-theme="light"] .rok-table-tile.is-bill .rok-table-ring,
+.rok-admin [data-theme="light"] .rok-table-tile.is-terisi .rok-table-ring,
+.rok-admin [data-theme="light"] .rok-table-tile.is-bill .rok-table-ring { background: rgba(155, 197, 61, .13); }
+.rok-admin .rok-table-tile.is-bill .rok-table-ring {
+  box-shadow: 0 0 0 3px rgba(155, 197, 61, .13), 0 0 0 5px rgba(234, 185, 62, .28);
+}
+.rok-admin .rok-table-tile.is-terisi .rok-table-ring small,
+.rok-admin .rok-table-tile.is-bill .rok-table-ring small { color: var(--ink-2); }
+.rok-admin .rok-table-tile.is-reserved .rok-table-ring {
+  border: 1.5px solid #E5A93B; background: var(--accent-soft);
+}
+.rok-admin[data-theme="light"] .rok-table-tile.is-reserved .rok-table-ring { border-color: #8A6216; }
+
+/* ---------- Queue board ---------- */
+.rok-admin .rok-queue { margin-top: 22px; }
+.rok-admin .rok-queue-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.rok-admin .rok-queue-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rok-admin .rok-queue-stations {
+  display: inline-flex; align-items: center; min-height: 34px; padding: 0 11px; border-radius: 9px;
+  border: 1px solid var(--line); background: var(--surface-2); font-family: var(--font-mono);
+  font-size: 9px; font-weight: 500; letter-spacing: .03em; color: var(--muted); white-space: nowrap;
+}
+
+.rok-admin .rok-lanes {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; align-items: start;
+}
+.rok-admin .rok-lane {
+  --lane-accent: #EAB93E; --lane-accent-ink: #1E100B;
+  display: flex; flex-direction: column; min-width: 0; border-radius: 18px; overflow: hidden;
+  border: 1px solid var(--line); background: var(--surface);
+  backdrop-filter: blur(14px) saturate(122%); -webkit-backdrop-filter: blur(14px) saturate(122%);
+  box-shadow: var(--card-shadow);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.rok-admin .rok-lane-baru { --lane-accent: linear-gradient(180deg, #F4CA5E, #E5A93B); --lane-accent-ink: #1E100B; }
+.rok-admin .rok-lane-dimasak { --lane-accent: linear-gradient(180deg, #8E151A, #650C10); --lane-accent-ink: #EAB93E; }
+.rok-admin .rok-lane-siap-saji { --lane-accent: linear-gradient(180deg, #FBF7F0, #E4D8C4); --lane-accent-ink: #1E100B; }
+.rok-admin .rok-lane-head {
+  display: flex; align-items: center; gap: 10px; padding: 13px 14px 12px;
+  border-bottom: 1px dashed var(--line); background: linear-gradient(180deg, var(--surface-3), transparent);
+}
+.rok-admin .rok-lane-num {
+  display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 10px;
+  background: var(--lane-accent); color: var(--lane-accent-ink);
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: .02em;
+  border: 1px solid var(--line-strong); box-shadow: 0 4px 10px rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+.rok-admin .rok-lane-dimasak .rok-lane-num { border-color: rgba(234, 185, 62, .65); }
+.rok-admin .rok-lane-head > div { min-width: 0; flex: 1; }
+.rok-admin .rok-lane-head h3 {
+  font-family: var(--font-display); font-weight: 400; font-size: 20px; line-height: 1.05;
+  letter-spacing: .025em; text-transform: uppercase; color: var(--ink);
+}
+.rok-admin .rok-lane-head p {
+  margin-top: 2px; font-size: 10px; line-height: 1.35; color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rok-admin .rok-lane-count {
+  display: grid; place-items: center; min-width: 28px; height: 28px; padding: 0 7px; flex: none;
+  border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2);
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--ink);
+}
+.rok-admin .rok-lane-body {
+  display: flex; flex-direction: column; gap: 9px; padding: 11px; flex: 1 1 auto; min-height: 168px;
+  transition: background-color .2s ease, box-shadow .2s ease;
+}
+.rok-admin .rok-lane.is-dragover { border-color: var(--gold); }
+.rok-admin .rok-lane.is-dragover .rok-lane-body {
+  background: var(--accent-soft); box-shadow: inset 0 0 0 2px rgba(234, 185, 62, .55);
+}
+.rok-admin .rok-lane-empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+  flex: 1; padding: 26px 16px; text-align: center; border: 1px dashed var(--line-strong);
+  border-radius: 12px; color: var(--muted); font-size: 11.5px; line-height: 1.5;
+}
+.rok-admin .rok-lane-empty svg { opacity: .6; }
+
+.rok-admin .rok-ticket-card {
+  border-radius: 13px; border: 1px solid var(--line); background: var(--surface-raised);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .14); overflow: hidden; cursor: grab;
+  transition: transform .2s var(--ease), border-color .2s ease, box-shadow .2s ease;
+}
+.rok-admin .rok-ticket-card:hover {
+  transform: translateY(-1px); border-color: var(--line-strong);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .2);
+}
+.rok-admin .rok-ticket-card:active { cursor: grabbing; }
+.rok-admin .rok-ticket-card-main {
+  display: flex; flex-direction: column; gap: 7px; width: 100%; padding: 11px 12px 9px; text-align: left;
+}
+.rok-admin .rok-ticket-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rok-admin .rok-ticket-id {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: .05em; color: var(--gold-2);
+}
+.rok-admin[data-theme="light"] .rok-ticket-id, .rok-admin [data-theme="light"] .rok-ticket-id { color: #7A1116; }
+.rok-admin .rok-ticket-table-chip {
+  display: inline-flex; align-items: center; gap: 3px; min-height: 21px; padding: 1px 7px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--surface-2); font-family: var(--font-mono);
+  font-size: 8.8px; font-weight: 600; letter-spacing: .03em; color: var(--ink-2); white-space: nowrap;
+  max-width: 62%; overflow: hidden; text-overflow: ellipsis;
+}
+.rok-admin .rok-ticket-guest { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.rok-admin .rok-ticket-guest b {
+  font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.3; min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rok-admin .rok-ticket-guest span {
+  display: inline-flex; align-items: center; gap: 3px; flex: none; font-family: var(--font-mono);
+  font-size: 9px; font-weight: 500; color: var(--muted); white-space: nowrap;
+}
+.rok-admin .rok-ticket-lines {
+  display: flex; flex-direction: column; gap: 3px; padding: 7px 0;
+  border-top: 1px dashed var(--line-soft); border-bottom: 1px dashed var(--line-soft);
+}
+.rok-admin .rok-ticket-lines li {
+  display: flex; align-items: baseline; gap: 6px; font-size: 11px; line-height: 1.4; color: var(--ink-2); min-width: 0;
+}
+.rok-admin .rok-ticket-lines li b {
+  flex: none; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--gold-2);
+}
+.rok-admin[data-theme="light"] .rok-ticket-lines li b,
+.rok-admin [data-theme="light"] .rok-ticket-lines li b { color: #7A1116; }
+.rok-admin .rok-ticket-lines li span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rok-admin .rok-ticket-lines li.is-more { padding-left: 21px; font-size: 10px; font-style: italic; color: var(--muted); }
+.rok-admin .rok-ticket-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rok-admin .rok-ticket-card-foot > b {
+  font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; letter-spacing: -.03em;
+  color: var(--ink); white-space: nowrap;
+}
+.rok-admin .rok-ticket-card-actions {
+  display: flex; align-items: center; gap: 6px; padding: 8px 9px;
+  border-top: 1px solid var(--line-soft); background: var(--surface-2);
+}
+.rok-admin .rok-drag-hint {
+  flex: none; padding: 0 2px; font-size: 13px; line-height: 1; letter-spacing: -2px;
+  color: var(--faint); user-select: none; cursor: grab;
+}
+.rok-admin .rok-step-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex: 1 1 auto; min-width: 0;
+  min-height: 32px; padding: 4px 9px; border-radius: 8px; border: 1px solid var(--line-strong);
+  background: var(--accent-soft); color: var(--gold-2); font-size: 11px; font-weight: 700; line-height: 1.15;
+  white-space: nowrap; transition: border-color .2s ease, background-color .2s ease, transform .2s ease;
+}
+.rok-admin[data-theme="light"] .rok-step-btn, .rok-admin [data-theme="light"] .rok-step-btn { color: #7A1116; }
+.rok-admin .rok-step-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
+.rok-admin .rok-serve-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex: 1 1 auto; min-width: 0;
+  min-height: 32px; padding: 4px 8px; border-radius: 8px; border: 1px solid #B98424;
+  background: linear-gradient(180deg, #F4CA5E 0%, #EAB93E 48%, #DFA433 100%); color: #1E100B;
+  font-size: 10.5px; font-weight: 800; line-height: 1.15; white-space: nowrap;
+  box-shadow: 0 5px 12px rgba(120, 70, 8, .24), inset 0 1px 0 rgba(255, 247, 218, .6);
+  transition: transform .2s var(--ease), filter .2s ease;
+}
+.rok-admin .rok-serve-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+/* ---------- Ticket drawer ---------- */
+.rok-admin .rok-ticket-detail { display: flex; flex-direction: column; gap: 14px; }
+.rok-admin .rok-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.rok-admin .rok-step {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 9px 4px 8px; border-radius: 11px; border: 1px solid var(--line-soft);
+  background: var(--surface-2); text-align: center; min-width: 0;
+}
+.rok-admin .rok-step > span {
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  border: 1px solid var(--line-strong); background: var(--surface-solid);
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--muted);
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+}
+.rok-admin .rok-step b {
+  font-size: 10px; font-weight: 700; letter-spacing: .01em; color: var(--muted); line-height: 1.2; white-space: nowrap;
+}
+.rok-admin .rok-step.is-done { border-color: var(--line-strong); }
+.rok-admin .rok-step.is-done > span { background: linear-gradient(180deg, #F3C858, #E5A93B); border-color: #B98424; color: #1E100B; }
+.rok-admin .rok-step.is-done b { color: var(--ink-2); }
+.rok-admin .rok-step.is-current { background: var(--accent-soft); border-color: var(--gold); }
+.rok-admin .rok-step.is-current > span { background: #780F14; border-color: #EAB93E; color: #EAB93E; box-shadow: 0 0 0 3px rgba(234, 185, 62, .2); }
+.rok-admin .rok-step.is-current b { color: var(--ink); }
+.rok-admin[data-theme="light"] .rok-step.is-current b, .rok-admin [data-theme="light"] .rok-step.is-current b { color: #560D11; }
+
+.rok-admin .rok-ticket-detail-grid {
+  display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); gap: 18px; align-items: start;
+}
+.rok-admin .rok-receipt-stage-modal { padding: 2px 0 0; justify-content: center; }
+.rok-admin .rok-ticket-facts { display: flex; flex-direction: column; gap: 11px; min-width: 0; }
+.rok-admin .rok-ticket-facts > dl {
+  display: flex; flex-direction: column; border-top: 1px solid var(--line);
+}
+.rok-admin .rok-ticket-facts > dl > div {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding: 7px 0; border-bottom: 1px solid var(--line-soft);
+}
+.rok-admin .rok-ticket-facts dt {
+  flex: none; font-family: var(--font-mono); font-size: 8.5px; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted);
+}
+.rok-admin .rok-ticket-facts dd { font-size: 11.5px; font-weight: 600; color: var(--ink); text-align: right; line-height: 1.4; }
+.rok-admin .rok-ticket-note {
+  padding: 9px 11px; border-radius: 11px; border: 1px dashed var(--line-strong); background: var(--surface-2);
+}
+.rok-admin .rok-ticket-note span {
+  display: block; font-family: var(--font-mono); font-size: 8px; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--gold-2);
+}
+.rok-admin[data-theme="light"] .rok-ticket-note span,
+.rok-admin [data-theme="light"] .rok-ticket-note span { color: #8A6216; }
+.rok-admin .rok-ticket-note p { margin-top: 3px; font-size: 11.5px; line-height: 1.5; color: var(--ink-2); }
+.rok-admin .rok-ticket-res {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 8px 11px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--accent-soft);
+}
+.rok-admin .rok-ticket-res span { font-size: 10.5px; color: var(--muted); }
+.rok-admin .rok-ticket-res b { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--gold-2); letter-spacing: .03em; }
+.rok-admin[data-theme="light"] .rok-ticket-res b, .rok-admin [data-theme="light"] .rok-ticket-res b { color: #7A1116; }
+.rok-admin .rok-ticket-detail-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
+.rok-admin .rok-action-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- Table drawer ---------- */
+.rok-admin .rok-table-detail { display: flex; flex-direction: column; gap: 13px; }
+.rok-admin .rok-detail-photo {
+  position: relative; height: 172px; border-radius: 14px; overflow: hidden; background: #1E100B; flex: none;
+}
+.rok-admin .rok-detail-photo img { width: 100%; height: 100%; object-fit: cover; }
+.rok-admin .rok-detail-photo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 9, 6, .05) 0%, rgba(20, 9, 6, .2) 45%, rgba(20, 9, 6, .88) 100%);
+}
+.rok-admin .rok-detail-photo span {
+  position: absolute; left: 13px; right: 13px; bottom: 11px; z-index: 1;
+  font-family: var(--font-mono); font-size: 9.5px; font-weight: 500; letter-spacing: .03em;
+  color: #F5E6D2; line-height: 1.45;
+}
+.rok-admin .rok-detail-status-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.rok-admin .rok-detail-meta { font-size: 11.5px; color: var(--muted); }
+.rok-admin .rok-detail-order {
+  padding: 11px 13px 12px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface-2);
+}
+.rok-admin .rok-detail-order-top {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+}
+.rok-admin .rok-detail-order-top small {
+  display: block; font-family: var(--font-mono); font-size: 8px; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted);
+}
+.rok-admin .rok-detail-order-top b { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 700; color: var(--ink); }
+.rok-admin .rok-detail-lines {
+  display: flex; flex-direction: column; gap: 5px; margin-top: 9px; padding-top: 9px;
+  border-top: 1px dashed var(--line);
+}
+.rok-admin .rok-detail-lines li {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  font-size: 11.5px; line-height: 1.4; color: var(--ink-2);
+}
+.rok-admin .rok-detail-lines li span { min-width: 0; }
+.rok-admin .rok-detail-lines li b { flex: none; font-family: var(--font-mono); font-size: 11px; font-weight: 600; white-space: nowrap; }
+.rok-admin .rok-detail-totals {
+  display: flex; flex-direction: column; gap: 3px; margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--line);
+}
+.rok-admin .rok-detail-totals > div { display: flex; justify-content: space-between; gap: 10px; font-size: 11.5px; }
+.rok-admin .rok-detail-totals dt { color: var(--muted); }
+.rok-admin .rok-detail-totals dd { font-family: var(--font-mono); font-weight: 600; }
+.rok-admin .rok-detail-totals .is-grand {
+  margin-top: 3px; padding-top: 7px; border-top: 1.5px solid var(--ink); font-size: 13.5px;
+}
+.rok-admin .rok-detail-totals .is-grand dt { color: var(--ink); font-weight: 700; }
+.rok-admin .rok-detail-totals .is-grand dd { font-weight: 700; color: var(--gold-2); }
+.rok-admin[data-theme="light"] .rok-detail-totals .is-grand dd,
+.rok-admin [data-theme="light"] .rok-detail-totals .is-grand dd { color: #7A1116; }
+.rok-admin .rok-detail-res {
+  display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 12px;
+  border: 1px solid var(--line-strong); background: var(--accent-soft);
+}
+.rok-admin .rok-detail-res b { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+.rok-admin .rok-detail-res p {
+  display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); line-height: 1.45;
+}
+.rok-admin .rok-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1px; }
+.rok-admin .rok-detail-actions .rok-form-hint { flex: 1 0 100%; }
+
+/* ---------- Order builder ---------- */
+.rok-admin .rok-builder {
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 18px; align-items: start;
+}
+.rok-admin .rok-builder-picker { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.rok-admin .rok-picker-top { display: flex; flex-direction: column; gap: 8px; }
+.rok-admin .rok-picker-list {
+  display: flex; flex-direction: column; gap: 6px; max-height: 58vh; overflow-y: auto; padding-right: 3px;
+  overscroll-behavior: contain;
+}
+.rok-admin .rok-picker-list::-webkit-scrollbar { width: 8px; }
+.rok-admin .rok-picker-list::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99px; }
+.rok-admin .rok-pick-row {
+  display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 11px; min-width: 0;
+  border: 1px solid var(--line-soft); background: var(--surface-2);
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.rok-admin .rok-pick-row:hover { border-color: var(--line); }
+.rok-admin .rok-pick-row.is-picked { border-color: var(--gold); background: var(--accent-soft); }
+.rok-admin .rok-pick-row > img {
+  width: 46px; height: 46px; flex: none; border-radius: 9px; object-fit: cover;
+  background: var(--menu-thumb-bg); border: 1px solid var(--line);
+}
+.rok-admin .rok-pick-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; line-height: 1.3; }
+.rok-admin .rok-pick-main b { font-size: 12px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rok-admin .rok-pick-main small { font-size: 9.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rok-admin .rok-pick-main span { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--gold-2); letter-spacing: -.02em; }
+.rok-admin[data-theme="light"] .rok-pick-main span, .rok-admin [data-theme="light"] .rok-pick-main span { color: #7A1116; }
+.rok-admin .rok-pick-add {
+  display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 9px;
+  background: linear-gradient(180deg, #F3C858, #E5A93B); color: #1E100B; border: 1px solid #B98424;
+  box-shadow: 0 4px 10px rgba(120, 70, 8, .2), inset 0 1px 0 rgba(255, 247, 218, .55);
+  transition: transform .2s var(--spring), filter .2s ease;
+}
+.rok-admin .rok-pick-add:hover { transform: scale(1.08); filter: brightness(1.05); }
+.rok-admin .rok-builder-side { display: flex; flex-direction: column; gap: 11px; min-width: 0; }
+
+.rok-admin .rok-form-card {
+  display: flex; flex-direction: column; gap: 10px; padding: 12px 13px 13px; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--surface-2); min-width: 0;
+}
+.rok-admin .rok-form-card h4 {
+  display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 9px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--gold-2); line-height: 1.4;
+}
+.rok-admin[data-theme="light"] .rok-form-card h4, .rok-admin [data-theme="light"] .rok-form-card h4 { color: #8A6216; }
+.rok-admin .rok-builder .rok-seg { align-self: flex-start; max-width: 100%; }
+.rok-admin .rok-builder .rok-seg button { flex: 1 1 auto; }
+.rok-admin .rok-basket-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rok-admin .rok-basket-head h4 span { color: var(--muted); font-weight: 500; letter-spacing: .04em; text-transform: none; }
+.rok-admin .rok-basket-list {
+  display: flex; flex-direction: column; gap: 0; max-height: 216px; overflow-y: auto; padding-right: 2px;
+  overscroll-behavior: contain;
+}
+.rok-admin .rok-basket-list li {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr) auto;
+  grid-template-areas: "img main line" "img step step";
+  gap: 4px 8px; align-items: center; padding: 7px 0; border-bottom: 1px dashed var(--line-soft);
+}
+.rok-admin .rok-basket-list li:first-child { padding-top: 0; }
+.rok-admin .rok-basket-list li > img {
+  grid-area: img; align-self: start; width: 34px; height: 34px; border-radius: 8px; object-fit: cover;
+  background: var(--menu-thumb-bg); border: 1px solid var(--line);
+}
+.rok-admin .rok-basket-list li > div { grid-area: main; min-width: 0; display: flex; flex-direction: column; gap: 1px; line-height: 1.3; }
+.rok-admin .rok-basket-list li > div b { font-size: 11.5px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rok-admin .rok-basket-list li > div small { font-size: 9.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rok-admin .rok-basket-list .rok-stepper { grid-area: step; justify-self: start; height: 26px; }
+.rok-admin .rok-basket-list .rok-stepper button { width: 24px; }
+.rok-admin .rok-basket-list .rok-stepper b { min-width: 20px; font-size: 10.5px; }
+.rok-admin .rok-basket-line {
+  grid-area: line; align-self: start; font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  color: var(--ink); white-space: nowrap; letter-spacing: -.02em;
+}
+.rok-admin .rok-basket-totals {
+  display: flex; flex-direction: column; gap: 4px; padding-top: 9px; border-top: 1px dashed var(--line);
+}
+.rok-admin .rok-basket-totals > div { display: flex; justify-content: space-between; gap: 10px; font-size: 11.5px; }
+.rok-admin .rok-basket-totals dt { color: var(--muted); }
+.rok-admin .rok-basket-totals dd { font-family: var(--font-mono); font-weight: 600; }
+.rok-admin .rok-basket-totals .is-grand {
+  margin-top: 3px; padding-top: 7px; border-top: 1.5px solid var(--ink); font-size: 14px;
+}
+.rok-admin .rok-basket-totals .is-grand dt { color: var(--ink); font-weight: 700; }
+.rok-admin .rok-basket-totals .is-grand dd { font-weight: 700; color: var(--gold-2); }
+.rok-admin[data-theme="light"] .rok-basket-totals .is-grand dd,
+.rok-admin [data-theme="light"] .rok-basket-totals .is-grand dd { color: #7A1116; }
+.rok-admin .rok-builder-actions { display: flex; gap: 8px; margin-top: 2px; }
+
+/* ==========================================================================
+   Buku Menu
+   ========================================================================== */
+.rok-admin .rok-menu-page { display: flex; flex-direction: column; }
+.rok-admin .rok-menu-stats {
+  display: flex; align-items: stretch; border-radius: 11px; border: 1px solid var(--line);
+  background: var(--surface-2); overflow: hidden;
+}
+.rok-admin .rok-menu-stats > div {
+  display: flex; flex-direction: column; gap: 1px; padding: 6px 13px; border-right: 1px solid var(--line-soft); min-width: 0;
+}
+.rok-admin .rok-menu-stats > div:last-child { border-right: 0; }
+.rok-admin .rok-menu-stats span {
+  font-family: var(--font-mono); font-size: 8px; font-weight: 600; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--muted); white-space: nowrap; line-height: 1.35;
+}
+.rok-admin .rok-menu-stats b {
+  font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--ink);
+  line-height: 1.15; letter-spacing: -.03em; white-space: nowrap;
+}
+.rok-admin .rok-menu-stats b small { font-size: 9.5px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+
+.rok-admin .rok-menu-toolbar {
+  display: flex; flex-direction: column; gap: 10px; padding: 13px 15px; margin-bottom: 12px;
+}
+.rok-admin .rok-menu-toolbar-top { display: flex; align-items: center; gap: 9px; }
+.rok-admin .rok-menu-toolbar-top .rok-search { flex: 1 1 auto; }
+.rok-admin .rok-soldout-filter {
+  display: inline-flex; align-items: center; gap: 7px; flex: none; min-height: 40px; padding: 0 12px;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2);
+  font-size: 11.5px; font-weight: 600; color: var(--ink-2); white-space: nowrap;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.rok-admin .rok-soldout-filter b {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700; padding: 1px 5px;
+  border-radius: 5px; background: var(--surface-3); color: inherit; line-height: 1.4;
+}
+.rok-admin .rok-soldout-filter:hover { border-color: var(--line-strong); color: var(--ink); }
+.rok-admin .rok-soldout-filter.is-active {
+  background: linear-gradient(180deg, #8E151A, #6B0D12); color: #FBF7F0; border-color: #EAB93E;
+  box-shadow: 0 5px 12px rgba(86, 13, 17, .28);
+}
+.rok-admin .rok-soldout-filter.is-active b { background: rgba(234, 185, 62, .26); color: #F6D27C; }
+.rok-admin .rok-menu-sync-note {
+  display: flex; align-items: flex-start; gap: 7px; font-size: 10.5px; line-height: 1.5; color: var(--muted);
+  padding-top: 2px;
+}
+.rok-admin .rok-menu-sync-note .rok-sync-dot { width: 6px; height: 6px; margin-top: 4px; animation: none; box-shadow: none; }
+
+.rok-admin .rok-menu-card { overflow: visible; }
+.rok-admin .rok-menu-row {
+  display: grid; grid-template-columns: minmax(0, 2.5fr) 106px 122px 82px 104px 80px;
+  align-items: center; gap: 10px; padding: 9px 16px; min-width: 0;
+}
+.rok-admin .rok-menu-row-head {
+  min-height: 36px; padding-top: 0; padding-bottom: 0; border-bottom: 1px solid var(--line);
+  border-radius: 18px 18px 0 0; background: var(--surface-2);
+  font-family: var(--font-mono); font-size: 8px; font-weight: 600; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted);
+}
+.rok-admin .rok-menu-row-head span:nth-child(4),
+.rok-admin .rok-menu-row-head span:nth-child(5) { text-align: center; }
+.rok-admin .rok-menu-row-head span:nth-child(6) { text-align: right; }
+.rok-admin .rok-menu-rows { display: flex; flex-direction: column; }
+.rok-admin .rok-menu-rows .rok-menu-row {
+  border-bottom: 1px solid var(--line-soft); transition: background-color .16s ease;
+}
+.rok-admin .rok-menu-rows .rok-menu-row:last-child { border-bottom: 0; border-radius: 0 0 18px 18px; }
+.rok-admin .rok-menu-rows .rok-menu-row:hover { background: var(--surface-3); }
+.rok-admin .rok-menu-item { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.rok-admin .rok-menu-thumb {
+  position: relative; width: 52px; height: 52px; flex: none; border-radius: 12px; overflow: hidden;
+  background: var(--menu-thumb-bg); border: 1px solid var(--line);
+}
+.rok-admin .rok-menu-thumb img { width: 100%; height: 100%; object-fit: cover; transition: filter .25s ease, opacity .25s ease; }
+.rok-admin .rok-menu-row.is-soldout .rok-menu-thumb img { filter: grayscale(.9); opacity: .55; }
+.rok-admin .rok-menu-thumb em {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 2px 0 1px; text-align: center;
+  background: rgba(86, 13, 17, .94); color: #FBF7F0; font-family: var(--font-mono); font-style: normal;
+  font-size: 7px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; line-height: 1.5;
+}
+.rok-admin .rok-menu-copy { min-width: 0; display: flex; flex-direction: column; gap: 2px; line-height: 1.3; }
+.rok-admin .rok-menu-copy b {
+  font-size: 12.5px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rok-admin .rok-menu-row.is-soldout .rok-menu-copy b { color: var(--muted); }
+.rok-admin .rok-menu-copy small { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rok-admin .rok-menu-copy > span {
+  font-family: var(--font-mono); font-size: 8px; font-weight: 500; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rok-admin .rok-menu-station { min-width: 0; }
+.rok-admin .rok-menu-price { min-width: 0; }
+.rok-admin .rok-price-cell {
+  display: flex; align-items: center; gap: 3px; height: 36px; padding: 0 8px; border-radius: 9px;
+  border: 1px solid var(--field-border); background: var(--field-bg); min-width: 0;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.rok-admin .rok-price-cell span {
+  flex: none; font-family: var(--font-mono); font-size: 9px; font-weight: 600; color: var(--muted);
+}
+.rok-admin .rok-price-cell input {
+  width: 100%; min-width: 0; height: 32px; padding: 0; border: 0; outline: none; background: transparent;
+  text-align: right; font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--field-text);
+  letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+}
+.rok-admin .rok-price-cell:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(234, 185, 62, .18); }
+.rok-admin .rok-menu-hero { display: flex; justify-content: center; }
+.rok-admin .rok-star-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 64px; height: 32px;
+  padding: 0 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2);
+  color: var(--muted); font-family: var(--font-mono); font-size: 9px; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase;
+  transition: border-color .2s ease, color .2s ease, background-color .2s ease, transform .2s ease, filter .2s ease;
+}
+.rok-admin .rok-star-btn:hover:not(:disabled) { border-color: var(--gold-2); color: var(--gold-2); transform: translateY(-1px); }
+.rok-admin[data-theme="light"] .rok-star-btn:hover:not(:disabled),
+.rok-admin [data-theme="light"] .rok-star-btn:hover:not(:disabled) { color: #7A1116; border-color: #8A6216; }
+.rok-admin .rok-star-btn.is-hero {
+  background: linear-gradient(180deg, #F4CA5E 0%, #EAB93E 48%, #DFA433 100%);
+  border-color: #B98424; color: #1E100B; box-shadow: 0 4px 10px rgba(120, 70, 8, .24), inset 0 1px 0 rgba(255, 247, 218, .55);
+}
+.rok-admin .rok-star-btn.is-hero:hover:not(:disabled) { color: #1E100B; filter: brightness(1.05); }
+.rok-admin .rok-star-btn:disabled { opacity: .34; }
+.rok-admin .rok-menu-stock { display: flex; align-items: center; justify-content: center; gap: 7px; }
+.rok-admin .rok-menu-stock > span { width: 48px; font-size: 10px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.rok-admin .rok-menu-edit { display: flex; justify-content: flex-end; }
+
+/* ---------- Menu edit drawer ---------- */
+.rok-admin .rok-menu-drawer {
+  display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); gap: 15px; align-items: start;
+}
+.rok-admin .rok-menu-form { display: flex; flex-direction: column; gap: 11px; min-width: 0; }
+.rok-admin .rok-menu-preview { display: flex; flex-direction: column; gap: 11px; min-width: 0; }
+.rok-admin .rok-menu-drawer-actions { display: flex; gap: 8px; padding-top: 2px; }
+.rok-admin .rok-swatch-row { display: flex; flex-wrap: wrap; gap: 7px; }
+.rok-admin .rok-swatch {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px;
+  border: 1px solid rgba(251, 247, 240, .24); color: #FBF7F0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 3px 8px rgba(0, 0, 0, .2);
+  transition: transform .18s var(--spring), box-shadow .18s ease;
+}
+.rok-admin .rok-swatch:hover { transform: translateY(-2px); }
+.rok-admin .rok-swatch.is-active { box-shadow: 0 0 0 2px var(--surface-solid), 0 0 0 4px var(--gold), 0 4px 10px rgba(0, 0, 0, .24); }
+.rok-admin .rok-toggle-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding-top: 9px; border-top: 1px solid var(--line-soft);
+}
+.rok-admin .rok-toggle-row > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rok-admin .rok-toggle-row b { font-size: 12px; font-weight: 700; color: var(--ink); }
+.rok-admin .rok-toggle-row small { font-size: 10px; line-height: 1.4; color: var(--muted); }
+
+.rok-admin .rok-taste-sliders { display: flex; flex-direction: column; gap: 11px; }
+.rok-admin .rok-taste-slider { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.rok-admin .rok-taste-label { display: flex; align-items: baseline; gap: 8px; }
+.rok-admin .rok-taste-label b { font-size: 11.5px; font-weight: 700; color: var(--ink); flex: none; }
+.rok-admin .rok-taste-label small { flex: 1; font-size: 10px; color: var(--muted); min-width: 0; }
+.rok-admin .rok-taste-label output { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--gold-2); }
+.rok-admin[data-theme="light"] .rok-taste-label output,
+.rok-admin [data-theme="light"] .rok-taste-label output { color: #8A6216; }
+.rok-admin .rok-taste-slider input[type="range"] {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 8px; margin: 4px 0; border-radius: 99px;
+  border: 1px solid var(--line);
+  background: linear-gradient(90deg, #E5A93B 0 var(--val, 50%), var(--surface-3) var(--val, 50%) 100%);
+  outline: none; cursor: pointer;
+}
+.rok-admin .rok-taste-slider input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%;
+  background: #FBF7F0; border: 2px solid #B98424; box-shadow: 0 2px 6px rgba(0, 0, 0, .32); cursor: grab;
+}
+.rok-admin .rok-taste-slider input[type="range"]::-moz-range-thumb {
+  width: 16px; height: 16px; border-radius: 50%; background: #FBF7F0; border: 2px solid #B98424;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .32); cursor: grab;
+}
+.rok-admin .rok-preview-taste {
+  display: flex; flex-direction: column; gap: 8px; padding: 12px 13px; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--surface-2);
+}
+.rok-admin .rok-preview-taste-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) 28px; gap: 8px; align-items: center; }
+.rok-admin .rok-preview-taste-row > span { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+.rok-admin .rok-preview-taste-row > div { height: 5px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+.rok-admin .rok-preview-taste-row i {
+  display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #B98424, #EAB93E);
+  transition: width .3s var(--ease);
+}
+.rok-admin .rok-preview-taste-row b { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; text-align: right; color: var(--ink); }
+.rok-admin .rok-preview-note {
+  padding: 11px 13px; border-radius: 13px; border: 1px dashed var(--line-strong); background: var(--surface-2);
+}
+.rok-admin .rok-preview-note b {
+  font-family: var(--font-mono); font-size: 8.5px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--gold-2);
+}
+.rok-admin[data-theme="light"] .rok-preview-note b, .rok-admin [data-theme="light"] .rok-preview-note b { color: #8A6216; }
+.rok-admin .rok-preview-note p { margin-top: 4px; font-size: 11px; line-height: 1.55; color: var(--muted); }
+
+/* ==========================================================================
+   Reservasi
+   ========================================================================== */
+.rok-admin .rok-reservations { display: flex; flex-direction: column; }
+.rok-admin .rok-date-field { display: flex; flex-direction: column; gap: 4px; }
+.rok-admin .rok-date-field > span {
+  display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 8px;
+  font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+}
+.rok-admin .rok-date-field input {
+  min-height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--field-border);
+  background: var(--field-bg); color: var(--field-text); font-family: var(--font-mono);
+  font-size: 12px; font-weight: 600; color-scheme: dark; outline: none;
+}
+.rok-admin[data-theme="light"] .rok-date-field input,
+.rok-admin [data-theme="light"] .rok-date-field input { color-scheme: light; }
+.rok-admin .rok-date-quick { display: flex; gap: 6px; align-self: flex-end; }
+.rok-admin .rok-date-quick .rok-btn.is-active {
+  background: var(--accent-soft); border-color: var(--gold); color: var(--gold-2);
+}
+.rok-admin[data-theme="light"] .rok-date-quick .rok-btn.is-active,
+.rok-admin [data-theme="light"] .rok-date-quick .rok-btn.is-active { color: #7A1116; }
+
+.rok-admin .rok-res-summary {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px;
+}
+.rok-admin .rok-res-summary > div {
+  display: flex; flex-direction: column; gap: 2px; padding: 10px 14px 11px; border-radius: 13px; min-width: 0;
+  border: 1px solid var(--line); background: var(--surface);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: var(--card-shadow);
+}
+.rok-admin .rok-res-summary span {
+  font-family: var(--font-mono); font-size: 8px; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted); line-height: 1.4;
+}
+.rok-admin .rok-res-summary b {
+  font-family: var(--font-mono); font-size: 23px; font-weight: 700; line-height: 1.1;
+  letter-spacing: -.045em; color: var(--ink);
+}
+.rok-admin .rok-res-summary > div:first-child {
+  background:
+    radial-gradient(200px 90px at 100% 0%, rgba(234, 185, 62, .24), transparent 70%),
+    linear-gradient(145deg, #780F14 0%, #560D11 100%);
+  border-color: rgba(234, 185, 62, .45); color: #FBF7F0;
+  box-shadow: 0 14px 30px rgba(50, 5, 8, .32), inset 0 1px 0 rgba(255, 239, 206, .14);
+}
+.rok-admin .rok-res-summary > div:first-child span { color: #E9D2B9; }
+.rok-admin .rok-res-summary > div:first-child b { color: #F6D27C; }
+
+/* ---------- Slot matrix ---------- */
+.rok-admin .rok-slot-card { margin-bottom: 22px; }
+.rok-admin .rok-slots {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 9px; padding: 14px 18px 0;
+}
+.rok-admin .rok-slot {
+  position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 10px 10px 11px;
+  border-radius: 13px; border: 1px solid var(--line); background: var(--surface-2);
+  transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.rok-admin .rok-slot.is-full {
+  background: linear-gradient(165deg, rgba(120, 15, 20, .34), rgba(86, 13, 17, .16));
+  border-color: rgba(234, 185, 62, .3);
+}
+.rok-admin[data-theme="light"] .rok-slot.is-full,
+.rok-admin [data-theme="light"] .rok-slot.is-full {
+  background: linear-gradient(165deg, rgba(120, 15, 20, .08), rgba(86, 13, 17, .03));
+  border-color: rgba(120, 15, 20, .24);
+}
+.rok-admin .rok-slot.is-overridden { box-shadow: inset 0 0 0 1px var(--line-strong); }
+.rok-admin .rok-slot-top { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.rok-admin .rok-slot-num {
+  font-family: var(--font-mono); font-size: 8px; font-weight: 600; letter-spacing: .1em; color: var(--faint);
+}
+.rok-admin .rok-slot-state {
+  display: inline-flex; align-items: center; min-height: 20px; padding: 2px 7px; border-radius: 6px;
+  font-family: var(--font-mono); font-size: 8px; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; white-space: nowrap; border: 1px solid transparent; line-height: 1.2;
+}
+.rok-admin .rok-slot-state.is-open {
+  background: rgba(234, 185, 62, .15); border-color: rgba(234, 185, 62, .48); color: var(--gold-2);
+}
+.rok-admin[data-theme="light"] .rok-slot-state.is-open,
+.rok-admin [data-theme="light"] .rok-slot-state.is-open { color: #7A520D; }
+.rok-admin .rok-slot-state.is-full { background: #780F14; border-color: rgba(234, 185, 62, .48); color: #FBF7F0; }
+.rok-admin .rok-slot-time {
+  margin-top: 3px; font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1;
+  letter-spacing: .02em; color: var(--ink);
+}
+.rok-admin .rok-slot-desc { font-size: 10px; line-height: 1.42; color: var(--muted); min-height: 28px; }
+.rok-admin .rok-slot-meta {
+  display: flex; flex-direction: column; gap: 1px; margin-top: auto; padding-top: 7px;
+  border-top: 1px dashed var(--line-soft);
+}
+.rok-admin .rok-slot-meta span {
+  font-size: 9.5px; font-weight: 600; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rok-admin .rok-slot-meta em {
+  font-family: var(--font-mono); font-style: normal; font-size: 7.8px; font-weight: 500; letter-spacing: .02em;
+  color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rok-admin .rok-slot-btn {
+  margin-top: 8px; width: 100%; min-height: 34px; padding: 5px 6px; border-radius: 8px;
+  font-size: 10px; font-weight: 700; line-height: 1.2; text-align: center;
+  transition: transform .2s var(--ease), filter .2s ease, border-color .2s ease, color .2s ease, background-color .2s ease;
+}
+.rok-admin .rok-slot-btn:hover { transform: translateY(-1px); }
+.rok-admin .rok-slot-btn.is-open-action {
+  background: linear-gradient(180deg, #F4CA5E 0%, #EAB93E 48%, #DFA433 100%);
+  border: 1px solid #B98424; color: #1E100B;
+  box-shadow: 0 5px 12px rgba(120, 70, 8, .22), inset 0 1px 0 rgba(255, 247, 218, .55);
+}
+.rok-admin .rok-slot-btn.is-open-action:hover { filter: brightness(1.05); }
+.rok-admin .rok-slot-btn.is-close-action {
+  background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2);
+}
+.rok-admin .rok-slot-btn.is-close-action:hover { border-color: var(--line-strong); color: var(--ink); }
+.rok-admin .rok-slot-note {
+  margin: 12px 18px 0; padding: 11px 0 15px; border-top: 1px solid var(--line-soft);
+  font-size: 10.5px; line-height: 1.55; color: var(--muted);
+}
+
+/* ---------- Reservation list ---------- */
+.rok-admin .rok-res-list-section { display: flex; flex-direction: column; }
+.rok-admin .rok-res-list-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.rok-admin .rok-res-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(306px, 1fr)); gap: 12px; align-items: start;
+}
+.rok-admin .rok-res-card {
+  display: flex; flex-direction: column; gap: 9px; padding: 13px 14px 13px 16px; min-width: 0;
+  transition: border-color .2s ease, box-shadow .2s ease, opacity .2s ease;
+}
+.rok-admin .rok-res-card::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--line-strong); z-index: 1;
+}
+.rok-admin .rok-res-card:hover { border-color: var(--line-strong); }
+.rok-admin .rok-res-card.is-menunggu::before { background: linear-gradient(180deg, #8A6216, #EAB93E); }
+.rok-admin .rok-res-card.is-dikonfirmasi::before { background: linear-gradient(180deg, #EAB93E, #B98424); }
+.rok-admin .rok-res-card.is-checkin::before { background: linear-gradient(180deg, #F0C35C, #780F14); }
+.rok-admin .rok-res-card.is-checkin { border-color: var(--line-strong); box-shadow: 0 0 0 1px var(--line-strong), var(--card-shadow); }
+.rok-admin .rok-res-card.is-selesai::before,
+.rok-admin .rok-res-card.is-batal::before { background: var(--line); }
+.rok-admin .rok-res-card.is-closed { opacity: .72; }
+.rok-admin .rok-res-card.is-closed:hover { opacity: .94; }
+.rok-admin .rok-res-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.rok-admin .rok-res-card-top > div { min-width: 0; }
+.rok-admin .rok-res-code {
+  display: block; font-family: var(--font-mono); font-size: 8.5px; font-weight: 700; letter-spacing: .11em;
+  color: var(--gold-2); line-height: 1.4;
+}
+.rok-admin[data-theme="light"] .rok-res-code, .rok-admin [data-theme="light"] .rok-res-code { color: #8A6216; }
+.rok-admin .rok-res-card-top h3 {
+  margin-top: 2px; font-family: var(--font-display); font-weight: 400; font-size: 20px; line-height: 1.08;
+  letter-spacing: .02em; text-transform: uppercase; color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rok-admin .rok-res-facts { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.rok-admin .rok-res-facts > span {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 24px; padding: 2px 7px; border-radius: 6px;
+  border: 1px solid var(--line-soft); background: var(--surface-2); font-size: 10px; color: var(--muted);
+  white-space: nowrap; line-height: 1.2;
+}
+.rok-admin .rok-res-facts > span b { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--ink); }
+.rok-admin .rok-res-phone {
+  display: inline-flex; align-items: center; min-height: 24px; padding: 2px 7px; margin-left: auto;
+  border-radius: 6px; border: 1px solid var(--line); background: transparent;
+  font-family: var(--font-mono); font-size: 9px; font-weight: 600; color: var(--gold-2);
+  white-space: nowrap; letter-spacing: -.01em; transition: background-color .2s ease, border-color .2s ease;
+}
+.rok-admin[data-theme="light"] .rok-res-phone, .rok-admin [data-theme="light"] .rok-res-phone { color: #7A1116; }
+.rok-admin .rok-res-phone:hover { background: var(--accent-soft); border-color: var(--line-strong); }
+.rok-admin .rok-res-zone {
+  display: flex; align-items: center; gap: 9px; padding: 6px; border-radius: 11px;
+  border: 1px solid var(--line-soft); background: var(--surface-2); min-width: 0;
+}
+.rok-admin .rok-res-zone img {
+  width: 58px; height: 46px; flex: none; border-radius: 8px; object-fit: cover;
+  background: #1E100B; border: 1px solid var(--line);
+}
+.rok-admin .rok-res-zone > div { min-width: 0; display: flex; flex-direction: column; gap: 1px; line-height: 1.3; }
+.rok-admin .rok-res-zone b {
+  font-size: 11px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rok-admin .rok-res-zone small {
+  font-size: 9.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rok-admin .rok-res-zone span {
+  font-family: var(--font-mono); font-size: 8.2px; font-weight: 600; letter-spacing: .02em;
+  color: var(--gold-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px;
+}
+.rok-admin[data-theme="light"] .rok-res-zone span, .rok-admin [data-theme="light"] .rok-res-zone span { color: #7A520D; }
+.rok-admin .rok-res-note {
+  padding: 6px 9px; border-left: 2px solid var(--gold-2); border-radius: 0 8px 8px 0;
+  background: var(--surface-3); font-size: 10.5px; line-height: 1.45; color: var(--ink-2);
+}
+.rok-admin .rok-res-note span {
+  display: block; margin-bottom: 2px; font-family: var(--font-mono); font-size: 7.5px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+}
+.rok-admin .rok-res-preorder {
+  padding: 8px 10px; border-radius: 11px; border: 1px dashed var(--line-strong); background: var(--surface-2);
+}
+.rok-admin .rok-res-preorder-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 5px;
+}
+.rok-admin .rok-res-preorder-head span {
+  font-family: var(--font-mono); font-size: 7.8px; font-weight: 600; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--muted); white-space: nowrap;
+}
+.rok-admin .rok-res-preorder-head b {
+  font-family: var(--font-mono); font-size: 8.8px; font-weight: 600; color: var(--ink-2); white-space: nowrap; text-align: right;
+}
+.rok-admin .rok-res-preorder ul { display: flex; flex-direction: column; gap: 3px; }
+.rok-admin .rok-res-preorder li {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 10px; line-height: 1.4; color: var(--ink-2);
+}
+.rok-admin .rok-res-preorder li span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rok-admin .rok-res-preorder li b { flex: none; font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; white-space: nowrap; }
+.rok-admin .rok-res-noorder { font-size: 10.5px; font-style: italic; line-height: 1.45; color: var(--muted); padding: 1px 0; }
+.rok-admin .rok-res-actions {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 9px; border-top: 1px solid var(--line-soft);
+}
+
+/* ---------- Reservation modals ---------- */
+.rok-admin .rok-wa { display: flex; flex-direction: column; gap: 11px; }
+.rok-admin .rok-wa-meta {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 8px 11px;
+  border-radius: 10px; border: 1px solid var(--line-soft); background: var(--surface-2);
+  font-size: 10.5px; color: var(--muted); line-height: 1.45;
+}
+.rok-admin .rok-wa-meta b { font-family: var(--font-mono); font-weight: 700; color: var(--gold-2); letter-spacing: .02em; }
+.rok-admin[data-theme="light"] .rok-wa-meta b, .rok-admin [data-theme="light"] .rok-wa-meta b { color: #7A1116; }
+.rok-admin .rok-wa textarea { min-height: 230px; font-family: var(--font-sans); font-size: 12px; line-height: 1.6; }
+.rok-admin .rok-wa-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.rok-admin .rok-checkin { display: flex; flex-direction: column; gap: 12px; }
+.rok-admin .rok-checkin-summary { display: flex; flex-wrap: wrap; gap: 6px; }
+.rok-admin .rok-checkin-summary > span {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 27px; padding: 3px 9px; border-radius: 7px;
+  border: 1px solid var(--line); background: var(--surface-2); font-size: 10.5px; color: var(--muted); white-space: nowrap;
+}
+.rok-admin .rok-checkin-summary b { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--ink); }
+.rok-admin .rok-checkin-tables h4 {
+  margin-bottom: 8px; font-family: var(--font-mono); font-size: 8.5px; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--gold-2);
+}
+.rok-admin[data-theme="light"] .rok-checkin-tables h4,
+.rok-admin [data-theme="light"] .rok-checkin-tables h4 { color: #8A6216; }
+.rok-admin .rok-table-pick-group + .rok-table-pick-group { margin-top: 10px; }
+.rok-admin .rok-pick-group-label { display: block; margin-bottom: 6px; font-size: 10px; font-weight: 600; color: var(--muted); }
+.rok-admin .rok-table-pick-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 7px;
+}
+.rok-admin .rok-table-pick {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 8px 10px 7px;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); text-align: left; min-width: 0;
+  transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.rok-admin .rok-table-pick:hover { border-color: var(--line-strong); }
+.rok-admin .rok-table-pick b { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.rok-admin .rok-table-pick small {
+  max-width: 100%; font-size: 9px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.4;
+}
+.rok-admin .rok-table-pick.is-active {
+  border-color: var(--gold); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--gold);
+}
+.rok-admin .rok-table-pick.is-active b { color: var(--gold-2); }
+.rok-admin[data-theme="light"] .rok-table-pick.is-active b,
+.rok-admin [data-theme="light"] .rok-table-pick.is-active b { color: #7A1116; }
+
+.rok-admin .rok-confirm p { font-size: 12.5px; line-height: 1.65; color: var(--ink-2); }
+.rok-admin .rok-confirm p b { color: var(--ink); font-weight: 700; }
+.rok-admin .rok-confirm .rok-action-row { margin-top: 14px; }
+
+/* ==========================================================================
+   Laporan — Buku Besar flipbook, tax, charts, archive
+   ========================================================================== */
+.rok-admin .rok-ledger-page { display: flex; flex-direction: column; }
+.rok-admin .rok-seg-period { align-self: flex-start; }
+
+.rok-admin .rok-ledger-strip {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px;
+}
+.rok-admin .rok-ledger-strip > div {
+  display: flex; flex-direction: column; gap: 1px; min-width: 0; padding: 10px 13px 11px; border-radius: 13px;
+  border: 1px solid var(--line); background: var(--surface);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: var(--card-shadow);
+}
+.rok-admin .rok-ledger-strip span {
+  font-family: var(--font-mono); font-size: 8px; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted); line-height: 1.4;
+}
+.rok-admin .rok-ledger-strip b {
+  font-family: var(--font-mono); font-size: 16px; font-weight: 700; color: var(--ink);
+  letter-spacing: -.035em; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rok-admin .rok-ledger-strip small {
+  font-size: 9.5px; color: var(--muted); line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rok-admin .rok-ledger-strip > div:first-child {
+  background:
+    radial-gradient(200px 90px at 100% 0%, rgba(234, 185, 62, .24), transparent 70%),
+    linear-gradient(145deg, #780F14 0%, #560D11 100%);
+  border-color: rgba(234, 185, 62, .45);
+  box-shadow: 0 14px 30px rgba(50, 5, 8, .32), inset 0 1px 0 rgba(255, 239, 206, .14);
+}
+.rok-admin .rok-ledger-strip > div:first-child span { color: #E9D2B9; }
+.rok-admin .rok-ledger-strip > div:first-child b { color: #FBF7F0; }
+.rok-admin .rok-ledger-strip > div:first-child small { color: #F0C35C; }
+
+/* ---------- Flipbook chrome ---------- */
+.rok-admin .rok-flipbook { display: flex; flex-direction: column; min-width: 0; }
+.rok-admin .rok-flipbook-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; margin-bottom: 12px;
+}
+.rok-admin .rok-flipbook-tabs {
+  display: flex; align-items: stretch; gap: 4px; padding: 4px; border-radius: 14px; border: 1px solid var(--line);
+  background: var(--surface-2); min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none;
+}
+.rok-admin .rok-flipbook-tabs::-webkit-scrollbar { display: none; }
+.rok-admin .rok-book-tab {
+  display: inline-flex; align-items: center; gap: 8px; flex: 1 0 auto; padding: 8px 13px 8px 11px; border-radius: 10px;
+  border: 1px solid transparent; color: var(--muted); text-align: left; white-space: nowrap;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s var(--ease);
+}
+.rok-admin .rok-book-tab svg { flex: none; opacity: .82; }
+.rok-admin .rok-book-tab > span { display: flex; flex-direction: column; gap: 1px; line-height: 1.12; min-width: 0; }
+.rok-admin .rok-book-tab small {
+  font-family: var(--font-mono); font-size: 7.5px; font-weight: 600; letter-spacing: .11em;
+  text-transform: uppercase; color: var(--faint);
+}
+.rok-admin .rok-book-tab b { font-size: 11.5px; font-weight: 700; letter-spacing: .01em; }
+.rok-admin .rok-book-tab:hover { color: var(--ink); background: var(--surface-3); }
+.rok-admin .rok-book-tab.is-active {
+  background: linear-gradient(180deg, #F4CA5E 0%, #EAB93E 48%, #DFA433 100%);
+  border-color: #B98424; color: #1E100B;
+  box-shadow: 0 5px 13px rgba(120, 70, 8, .26), inset 0 1px 0 rgba(255, 247, 218, .6);
+}
+.rok-admin .rok-book-tab.is-active small { color: rgba(30, 16, 11, .66); }
+.rok-admin .rok-book-tab.is-active svg { opacity: 1; }
+
+.rok-admin .rok-book-nav { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.rok-admin .rok-book-pos {
+  margin-right: 4px; font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+  letter-spacing: .04em; color: var(--muted); white-space: nowrap;
+}
+
+/* ---------- Hardcover scene + paper spread ---------- */
+.rok-admin .rok-book-scene {
+  perspective: 1800px; perspective-origin: 50% 42%; padding: 15px; border-radius: 20px;
+  background:
+    repeating-linear-gradient(90deg, rgba(251, 247, 240, .022) 0 1px, transparent 1px 4px),
+    radial-gradient(640px 260px at 18% 0%, rgba(234, 185, 62, .14), transparent 68%),
+    linear-gradient(145deg, #5E0D12 0%, #43090D 48%, #2C0709 100%);
+  border: 1px solid rgba(234, 185, 62, .48);
+  box-shadow:
+    0 30px 64px rgba(0, 0, 0, .42),
+    0 2px 0 rgba(234, 185, 62, .22),
+    inset 0 0 0 1px rgba(234, 185, 62, .16),
+    inset 0 22px 44px rgba(0, 0, 0, .3);
+}
+.rok-admin .rok-book-spread {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  transform-style: preserve-3d; border-radius: 14px; min-width: 0;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .36);
+}
+.rok-admin .rok-book-spread::after {
+  content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 34px; margin-left: -17px; z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(30, 16, 11, .08) 32%, rgba(30, 16, 11, .3) 50%, rgba(30, 16, 11, .08) 68%, transparent 100%);
+}
+.rok-admin .rok-book-spread::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 2; pointer-events: none; border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(30, 16, 11, .1);
+}
+
+.rok-admin .rok-book-page {
+  /* Paper forces its own ink tokens so both themes read like cream ledger paper */
+  --ink: #1E100B;
+  --ink-2: #3D2619;
+  --muted: #705B49;
+  --faint: rgba(30, 16, 11, .52);
+  --line: rgba(86, 13, 17, .16);
+  --line-strong: rgba(120, 15, 20, .32);
+  --line-soft: rgba(86, 13, 17, .09);
+  --gold-2: #8A6216;
+  --accent-soft: rgba(229, 169, 59, .16);
+  --surface-2: rgba(86, 13, 17, .045);
+  --surface-3: rgba(86, 13, 17, .07);
+  --menu-thumb-bg: #EFE5D2;
+  position: relative; z-index: 1; display: flex; flex-direction: column; min-width: 0; min-height: 540px;
+  padding: 22px 28px 18px; color: var(--ink); font-family: var(--font-sans);
+  background:
+    repeating-linear-gradient(0deg, rgba(86, 45, 20, .022) 0 1px, transparent 1px 4px),
+    radial-gradient(420px 220px at 0% 0%, rgba(255, 255, 255, .5), transparent 68%),
+    linear-gradient(180deg, #FCF8F0 0%, #F6EFE1 62%, #EFE5D1 100%);
+}
+.rok-admin .rok-book-page-left {
+  border-radius: 12px 2px 2px 12px; padding-right: 34px;
+  box-shadow: inset -24px 0 26px -24px rgba(30, 16, 11, .42), inset 0 1px 0 rgba(255, 255, 255, .7);
+}
+.rok-admin .rok-book-page-right {
+  border-radius: 2px 12px 12px 2px; padding-left: 34px;
+  box-shadow: inset 24px 0 26px -24px rgba(30, 16, 11, .42), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+.rok-admin .rok-book-page-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: none;
+  padding-bottom: 8px; margin-bottom: 15px; border-bottom: 1px solid var(--line-soft);
+}
+.rok-admin .rok-book-running {
+  font-family: var(--font-mono); font-size: 8px; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rok-admin .rok-book-folio {
+  flex: none; font-family: var(--font-mono); font-size: 8px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: #780F14; white-space: nowrap;
+  padding: 2px 7px; border-radius: 5px; border: 1px solid rgba(120, 15, 20, .24); background: rgba(120, 15, 20, .05);
+}
+.rok-admin .rok-book-page-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: none;
+  margin-top: auto; padding-top: 11px; border-top: 1px solid var(--line-soft);
+  font-family: var(--font-mono); font-size: 7.5px; font-weight: 500; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--muted); line-height: 1.5;
+}
+.rok-admin .rok-book-page-foot span:last-child { text-align: right; }
+
+.rok-admin .rok-book-chapter { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+.rok-admin .rok-book-page .rok-kicker { color: #8A6216; font-size: 9px; letter-spacing: .15em; }
+.rok-admin .rok-book-title {
+  margin-top: 5px; font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3vw, 40px);
+  line-height: .98; letter-spacing: .012em; text-transform: uppercase; color: var(--ink);
+}
+.rok-admin .rok-book-title em {
+  font-family: var(--font-serif); font-style: italic; font-weight: 600; font-size: .94em;
+  letter-spacing: -.01em; text-transform: none; color: #780F14;
+}
+.rok-admin .rok-book-subtitle {
+  margin-top: 5px; font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 2.3vw, 30px);
+  line-height: 1.04; letter-spacing: .015em; text-transform: uppercase; color: var(--ink);
+}
+.rok-admin .rok-book-lead {
+  margin-top: 8px; max-width: 48ch; font-size: 11.5px; line-height: 1.6; color: var(--muted);
+}
+.rok-admin .rok-book-hero {
+  margin-top: 15px; padding: 2px 0 2px 14px; border-left: 3px solid #B98424;
+}
+.rok-admin .rok-book-hero strong {
+  display: block; font-family: var(--font-mono); font-size: clamp(27px, 2.8vw, 36px); font-weight: 700;
+  line-height: 1.08; letter-spacing: -.055em; color: #560D11; white-space: nowrap;
+}
+.rok-admin .rok-book-hero span {
+  display: block; margin-top: 4px; font-size: 10px; color: var(--muted); line-height: 1.45;
+}
+
+.rok-admin .rok-book-facts { margin-top: 15px; border-top: 1.5px solid var(--ink); }
+.rok-admin .rok-book-facts > div {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding: 7px 0; border-bottom: 1px dashed var(--line);
+}
+.rok-admin .rok-book-facts dt { font-size: 11px; font-weight: 600; color: var(--muted); }
+.rok-admin .rok-book-facts dd { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.rok-admin .rok-book-facts > div.is-grand { border-bottom: 0; padding-top: 9px; }
+.rok-admin .rok-book-facts > div.is-grand dt { color: var(--ink); font-weight: 800; font-size: 12px; }
+.rok-admin .rok-book-facts > div.is-grand dd { font-size: 15px; color: #780F14; letter-spacing: -.03em; }
+
+/* ---------- Bab 02 — tax stack ---------- */
+.rok-admin .rok-tax-stack { margin-top: 16px; border-top: 1.5px solid var(--ink); }
+.rok-admin .rok-tax-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding: 10px 0; border-bottom: 1px dashed var(--line);
+}
+.rok-admin .rok-tax-row > span { display: flex; flex-direction: column; gap: 1px; font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.rok-admin .rok-tax-row > span small { font-size: 9.5px; font-weight: 500; color: var(--muted); }
+.rok-admin .rok-tax-row > b { flex: none; font-family: var(--font-mono); font-size: 13.5px; font-weight: 700; color: var(--ink); white-space: nowrap; letter-spacing: -.02em; }
+.rok-admin .rok-tax-row.is-grand { border-bottom: 0; margin-top: 3px; padding-top: 12px; border-top: 1.5px solid var(--ink); }
+.rok-admin .rok-tax-row.is-grand > span { font-size: 12.5px; font-weight: 800; }
+.rok-admin .rok-tax-row.is-grand > b { font-size: 18px; color: #780F14; letter-spacing: -.04em; }
+.rok-admin .rok-tax-check {
+  margin-top: 15px; padding: 10px 12px; border-radius: 11px;
+  border: 1px dashed rgba(138, 98, 22, .55); background: rgba(229, 169, 59, .15);
+}
+.rok-admin .rok-tax-check > span {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px; font-family: var(--font-mono);
+  font-size: 9.8px; font-weight: 500; line-height: 1.6; color: var(--ink-2);
+}
+.rok-admin .rok-tax-check i {
+  display: inline-grid; place-items: center; width: 16px; height: 16px; flex: none; border-radius: 50%;
+  background: #780F14; color: #EAB93E; font-style: normal; font-size: 9px; font-weight: 700; line-height: 1;
+}
+.rok-admin .rok-tax-check b { color: #780F14; font-weight: 700; }
+
+/* ---------- Bab 03 — top menu ---------- */
+.rok-admin .rok-top-list { margin-top: 12px; border-top: 1.5px solid var(--ink); }
+.rok-admin .rok-top-list > li {
+  display: grid; grid-template-columns: 20px 46px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  padding: 9px 0; border-bottom: 1px dashed var(--line); min-width: 0;
+}
+.rok-admin .rok-top-rank {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #8A6216; text-align: center;
+}
+.rok-admin .rok-top-list > li > img {
+  width: 46px; height: 46px; border-radius: 9px; object-fit: cover; background: var(--menu-thumb-bg);
+  border: 1px solid var(--line); box-shadow: 0 3px 8px rgba(30, 16, 11, .14);
+}
+.rok-admin .rok-top-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; line-height: 1.3; }
+.rok-admin .rok-top-main b { font-size: 12px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rok-admin .rok-top-main small { font-size: 9.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rok-admin .rok-top-bar { display: block; height: 4px; margin-top: 3px; border-radius: 99px; background: rgba(120, 15, 20, .11); overflow: hidden; }
+.rok-admin .rok-top-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #B98424, #EAB93E); }
+.rok-admin .rok-top-list > li > strong {
+  font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: var(--ink); text-align: right;
+  white-space: nowrap; line-height: 1.2; letter-spacing: -.02em;
+}
+.rok-admin .rok-top-list > li > strong small { font-size: 8.5px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.rok-admin .rok-top-list-rest { border-top-width: 1px; }
+.rok-admin .rok-top-list-rest > li { grid-template-columns: 20px 40px minmax(0, 1fr) auto; padding: 10px 0; }
+.rok-admin .rok-top-list-rest > li > img { width: 40px; height: 40px; }
+.rok-admin .rok-book-note {
+  margin-top: 14px; padding: 10px 12px; border-radius: 11px; border: 1px dashed var(--line-strong);
+  background: rgba(86, 13, 17, .035); font-size: 10.5px; line-height: 1.55; color: var(--muted);
+}
+.rok-admin .rok-book-note-card {
+  margin-top: 14px; padding: 13px 14px; border-radius: 13px; color: #FBF7F0;
+  background:
+    radial-gradient(240px 100px at 100% 0%, rgba(234, 185, 62, .28), transparent 70%),
+    linear-gradient(145deg, #780F14 0%, #560D11 100%);
+  border: 1px solid rgba(234, 185, 62, .45); box-shadow: 0 10px 22px rgba(50, 5, 8, .24);
+}
+.rok-admin .rok-book-note-card b {
+  display: block; font-family: var(--font-display); font-weight: 400; font-size: 19px; line-height: 1.06;
+  letter-spacing: .025em; text-transform: uppercase; color: #F6D27C;
+}
+.rok-admin .rok-book-note-card p { margin-top: 5px; font-size: 11px; line-height: 1.55; color: #EEDBC6; }
+
+/* ---------- Bab 04 — archive tables ---------- */
+.rok-admin .rok-archive-wrap {
+  margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; overflow: auto; max-height: 352px;
+  background: rgba(255, 253, 248, .55); overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: rgba(120, 15, 20, .3) transparent;
+}
+.rok-admin .rok-archive-wrap::-webkit-scrollbar { width: 8px; height: 8px; }
+.rok-admin .rok-archive-wrap::-webkit-scrollbar-thumb { background: rgba(120, 15, 20, .28); border-radius: 99px; }
+.rok-admin .rok-archive { font-size: 10.5px; color: var(--ink-2); }
+.rok-admin .rok-archive th {
+  position: sticky; top: 0; z-index: 1; padding: 8px 8px 7px; text-align: left; white-space: nowrap;
+  font-family: var(--font-mono); font-size: 7.5px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted); background: #F1E7D5; border-bottom: 1px solid var(--line);
+}
+.rok-admin .rok-archive td {
+  padding: 7px 8px; border-bottom: 1px dashed var(--line-soft); vertical-align: top;
+  white-space: nowrap; line-height: 1.42;
+}
+.rok-admin .rok-archive td b { display: block; font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+.rok-admin .rok-archive td small { display: block; margin-top: 1px; font-size: 8.5px; font-weight: 500; color: var(--muted); }
+.rok-admin .rok-archive td.is-num { text-align: right; font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--ink); letter-spacing: -.02em; }
+.rok-admin .rok-archive td.is-num b { font-size: 10px; }
+.rok-admin .rok-archive tbody tr:last-child td { border-bottom: 0; }
+.rok-admin .rok-archive tr.is-today td { background: rgba(229, 169, 59, .14); }
+.rok-admin .rok-archive tr.is-today td:first-child { box-shadow: inset 3px 0 0 #780F14; }
+.rok-admin .rok-archive tfoot td {
+  position: sticky; bottom: 0; z-index: 1; padding: 8px 8px; border-top: 1.5px solid var(--ink); border-bottom: 0;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--ink);
+  background: #EFE3CC; white-space: nowrap;
+}
+.rok-admin .rok-archive tfoot td.is-num { font-weight: 700; }
+.rok-admin .rok-archive-days th, .rok-admin .rok-archive-days td { padding-left: 7px; padding-right: 7px; }
+.rok-admin .rok-archive-more { margin-top: 8px; font-size: 10px; font-style: italic; line-height: 1.5; color: var(--muted); }
+.rok-admin .rok-archive-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.rok-admin .rok-book-page .rok-btn-outline.is-light { color: var(--ink); }
+
+/* ---------- Charts on paper ---------- */
+.rok-admin .rok-day-bars {
+  display: flex; align-items: flex-end; gap: 5px; height: 184px; margin-top: 12px; padding: 10px 4px 0;
+  border-bottom: 1.5px solid var(--ink);
+  background: repeating-linear-gradient(180deg, transparent 0 39px, rgba(86, 13, 17, .07) 39px 40px);
+}
+.rok-admin .rok-day-bar {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px;
+  flex: 1 1 0; min-width: 0; height: 100%; position: relative;
+}
+.rok-admin .rok-day-bar > i {
+  display: block; width: 100%; max-width: 30px; border-radius: 5px 5px 2px 2px; flex: none;
+  background: linear-gradient(180deg, rgba(120, 15, 20, .62), rgba(120, 15, 20, .34));
+  transition: height .45s var(--ease), filter .2s ease;
+}
+.rok-admin .rok-day-bar > small {
+  flex: none; height: 12px; font-family: var(--font-mono); font-size: 8px; font-weight: 600;
+  line-height: 12px; color: var(--muted); white-space: nowrap;
+}
+.rok-admin .rok-day-bar.is-today > i { background: linear-gradient(180deg, #EAB93E, #C28A22); }
+.rok-admin .rok-day-bar.is-peak > i {
+  background: linear-gradient(180deg, #F4CA5E 0%, #E5A93B 55%, #B98424 100%);
+  box-shadow: 0 0 0 1px rgba(138, 98, 22, .5), 0 5px 12px rgba(185, 132, 36, .34);
+}
+.rok-admin .rok-day-bar:hover > i { filter: brightness(1.08); }
+.rok-admin .rok-hour-bars { gap: 4px; }
+.rok-admin .rok-hour-bars .rok-day-bar > i { max-width: 22px; }
+.rok-admin .rok-day-axis {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  margin-top: 6px; font-family: var(--font-mono); font-size: 8.5px; font-weight: 500; color: var(--muted); line-height: 1.4;
+}
+.rok-admin .rok-weekday { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.rok-admin .rok-weekday > .rok-kicker { font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .12em; color: var(--muted); }
+.rok-admin .rok-weekday-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 9px; }
+.rok-admin .rok-weekday-grid > div { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+.rok-admin .rok-weekday-bar {
+  display: flex; align-items: flex-end; justify-content: center; width: 100%; max-width: 28px; height: 62px;
+  border-radius: 6px; background: rgba(86, 13, 17, .055); overflow: hidden;
+}
+.rok-admin .rok-weekday-bar i { display: block; width: 100%; border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, #E5A93B, #A6731C); }
+.rok-admin .rok-weekday-grid b { font-family: var(--font-mono); font-size: 8.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.rok-admin .rok-weekday-grid small { font-family: var(--font-mono); font-size: 7.5px; font-weight: 500; color: var(--muted); line-height: 1.3; }
+
+/* ---------- Split blocks ---------- */
+.rok-admin .rok-split-block { margin-top: 13px; }
+.rok-admin .rok-split-block + .rok-split-block { margin-top: 15px; }
+.rok-admin .rok-split-block h4 {
+  display: flex; align-items: center; gap: 6px; padding-bottom: 6px; margin-bottom: 3px;
+  border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 8.5px; font-weight: 700;
+  letter-spacing: .11em; text-transform: uppercase; color: #8A6216;
+}
+.rok-admin .rok-split-row {
+  display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; align-items: center; gap: 9px; padding: 6px 0; min-width: 0;
+}
+.rok-admin .rok-split-row > span { display: flex; flex-direction: column; gap: 1px; min-width: 0; line-height: 1.3; }
+.rok-admin .rok-split-row > span b { font-size: 10.5px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rok-admin .rok-split-row > span small { font-size: 8.5px; color: var(--muted); white-space: nowrap; }
+.rok-admin .rok-split-row > div { height: 6px; border-radius: 99px; background: rgba(86, 13, 17, .09); overflow: hidden; }
+.rok-admin .rok-split-row > div i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #780F14, #B5302C); }
+.rok-admin .rok-split-row > strong { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--ink); white-space: nowrap; letter-spacing: -.02em; }
+
+.rok-admin .rok-book-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.rok-admin .rok-book-dots { display: flex; align-items: center; gap: 5px; }
+.rok-admin .rok-book-dots i { display: block; width: 16px; height: 4px; border-radius: 99px; background: var(--line-strong); transition: width .25s var(--ease), background-color .2s ease; }
+.rok-admin .rok-book-dots i.is-active { width: 30px; background: linear-gradient(90deg, #EAB93E, #B98424); }
+
+.rok-admin .rok-ledger-footnote {
+  display: flex; align-items: flex-start; gap: 12px; margin-top: 16px; padding: 13px 16px; border-radius: 16px;
+}
+.rok-admin .rok-ledger-footnote > svg { flex: none; margin-top: 2px; color: var(--gold-2); }
+.rok-admin .rok-ledger-footnote b { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.rok-admin .rok-ledger-footnote p { margin-top: 3px; max-width: 96ch; font-size: 11px; line-height: 1.6; color: var(--muted); }
+
+/* ==========================================================================
+   Z-Report print sheet (hidden on screen, visible only in print)
+   ========================================================================== */
+.rok-admin .rok-zprint { display: none; }
+
+@media print {
+  @page { size: A4 portrait; margin: 11mm 11mm 12mm; }
+
+  .rok-admin.rok-printing {
+    min-height: 0 !important; background: #FFFFFF !important; color: #1E100B !important;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 11px; line-height: 1.45;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .rok-admin.rok-printing .rok-workspace,
+  .rok-admin.rok-printing .rok-portal,
+  .rok-admin.rok-printing .rok-gate,
+  .rok-admin.rok-printing .rok-boot { display: none !important; }
+
+  .rok-admin.rok-printing .rok-zprint { display: block !important; color: #1E100B; background: #FFFFFF; }
+  .rok-admin.rok-printing .rok-zprint-head {
+    display: flex; align-items: center; gap: 12px; padding-bottom: 10px; margin-bottom: 12px;
+    border-bottom: 2px solid #1E100B;
+  }
+  .rok-admin.rok-printing .rok-zprint-seal {
+    display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 50%;
+    background: #780F14; border: 2px solid #EAB93E; color: #EAB93E;
+    font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: 15px; letter-spacing: -.04em;
+  }
+  .rok-admin.rok-printing .rok-zprint-head > div:nth-child(2) { flex: 1; min-width: 0; }
+  .rok-admin.rok-printing .rok-zprint-head h2 {
+    font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: 22px; line-height: 1.05;
+    letter-spacing: .04em; color: #1E100B;
+  }
+  .rok-admin.rok-printing .rok-zprint-head p { margin-top: 2px; font-size: 10px; color: #5B4A3D; }
+  .rok-admin.rok-printing .rok-zprint-meta { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; text-align: right; }
+  .rok-admin.rok-printing .rok-zprint-meta b {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: .12em; color: #780F14;
+  }
+  .rok-admin.rok-printing .rok-zprint-meta span { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; color: #5B4A3D; }
+
+  .rok-admin.rok-printing .rok-zprint-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .rok-admin.rok-printing .rok-zprint h3 {
+    margin-bottom: 5px; padding-bottom: 4px; border-bottom: 1px solid #1E100B;
+    font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase; color: #780F14;
+  }
+  .rok-admin.rok-printing .rok-zprint h3.rok-zprint-gap { margin-top: 12px; }
+  .rok-admin.rok-printing .rok-zprint table { width: 100%; border-collapse: collapse; }
+  .rok-admin.rok-printing .rok-zprint td, .rok-admin.rok-printing .rok-zprint th {
+    padding: 4px 2px; border-bottom: 1px dotted #C9BBA8; text-align: left; vertical-align: top; font-size: 10px;
+  }
+  .rok-admin.rok-printing .rok-zprint td:last-child, .rok-admin.rok-printing .rok-zprint th:last-child { text-align: right; white-space: nowrap; }
+  .rok-admin.rok-printing .rok-zprint td:last-child { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .rok-admin.rok-printing .rok-zprint tr.is-grand td {
+    border-top: 1.5px solid #1E100B; border-bottom: 1.5px solid #1E100B;
+    font-weight: 800; font-size: 11.5px; color: #560D11; padding-top: 6px; padding-bottom: 6px;
+  }
+  .rok-admin.rok-printing .rok-zprint-section { margin-top: 14px; }
+  .rok-admin.rok-printing .rok-zprint-chips { display: flex; flex-direction: column; gap: 3px; }
+  .rok-admin.rok-printing .rok-zprint-chips span {
+    padding: 5px 8px; border: 1px solid #D8CBB6; border-radius: 6px; background: #FAF6EE; font-size: 10px;
+  }
+  .rok-admin.rok-printing .rok-zprint-chips b { font-family: 'JetBrains Mono', monospace; color: #560D11; }
+  .rok-admin.rok-printing .rok-zprint-table th {
+    font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: .08em; text-transform: uppercase; color: #5B4A3D;
+  }
+  .rok-admin.rok-printing .rok-zprint-table td:nth-child(3), .rok-admin.rok-printing .rok-zprint-table td:nth-child(4) { white-space: nowrap; }
+  .rok-admin.rok-printing .rok-zprint-foot {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; padding-top: 10px;
+    border-top: 1px solid #1E100B; break-inside: avoid;
+  }
+  .rok-admin.rok-printing .rok-zprint-foot > div { display: flex; flex-direction: column; gap: 2px; }
+  .rok-admin.rok-printing .rok-zprint-foot span { font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: .1em; text-transform: uppercase; color: #5B4A3D; }
+  .rok-admin.rok-printing .rok-zprint-foot b { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; color: #1E100B; letter-spacing: .02em; }
+  .rok-admin.rok-printing .rok-zprint-foot p { grid-column: 1 / -1; margin-top: 6px; font-size: 8.5px; line-height: 1.5; color: #5B4A3D; }
+}
+
+/* ==========================================================================
+   Portal, small base classes & component glue
+   ========================================================================== */
+.rok-admin.rok-portal {
+  position: relative; z-index: 86; height: 0; min-height: 0; background: transparent; overflow: visible;
+}
+.rok-admin .rok-sync-label { font-size: 11.5px; font-weight: 700; letter-spacing: .01em; line-height: 1; white-space: nowrap; }
+.rok-admin .rok-flip-front { position: relative; }
+.rok-admin .rok-live { overflow: hidden; }
+.rok-admin .rok-basket { padding-bottom: 13px; }
+.rok-admin .rok-basket .rok-empty-line { padding: 6px 0 2px; font-size: 11.5px; }
+.rok-admin .rok-ls { min-width: 0; }
+
+.rok-admin .rok-modal-panel.rok-modal-wa { width: min(580px, calc(100vw - 28px)); }
+.rok-admin .rok-modal-panel.rok-modal-checkin { width: min(620px, calc(100vw - 28px)); }
+.rok-admin .rok-modal-panel.rok-modal-confirm { width: min(480px, calc(100vw - 28px)); }
+.rok-admin .rok-modal-panel.rok-modal-table { width: min(480px, 100vw); }
+
+/* Gate: fade the editorial intro while The Ledger is open so the flipped cover never sits on the copy */
+.rok-admin .rok-gate-intro { transition: opacity .38s ease, transform .5s var(--ease); }
+.rok-admin .rok-gate-inner:has(.rok-gate-book.is-open) .rok-gate-intro {
+  opacity: 0; transform: translateX(-14px); pointer-events: none;
+}
+.rok-admin .rok-gate-actions .rok-btn-ghost {
+  background: rgba(86, 13, 17, .06); color: #560D11; border-color: rgba(86, 13, 17, .3); font-weight: 700;
+}
+.rok-admin .rok-gate-actions .rok-btn-ghost:hover:not(:disabled) { background: rgba(86, 13, 17, .11); border-color: rgba(86, 13, 17, .5); }
+
+/* ==========================================================================
+   Responsive — laptop / tablet / phone
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .rok-admin .rok-topbar { height: auto; }
+  .rok-admin .rok-topbar-inner {
+    height: auto; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; row-gap: 8px; column-gap: 10px;
+  }
+  .rok-admin .rok-tabs {
+    order: 3; flex: 1 0 100%; max-width: none; margin: 0; overflow-x: auto; justify-content: flex-start;
+    scrollbar-width: none;
+  }
+  .rok-admin .rok-tabs::-webkit-scrollbar { display: none; }
+  .rok-admin .rok-tab { flex: 1 1 auto; }
+  .rok-admin .rok-tools { margin-left: auto; }
+
+  .rok-admin .rok-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rok-admin .rok-kpi-revenue { grid-column: 1 / -1; }
+  .rok-admin .rok-ov-row1 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); }
+  .rok-admin .rok-ov-receipt { grid-column: 1 / -1; }
+  .rok-admin .rok-ov-receipt .rok-card-head { align-items: center; }
+  .rok-admin .rok-ov-row2 { grid-template-columns: minmax(0, 1fr); }
+  .rok-admin .rok-activity { min-height: 0; }
+  .rok-admin .rok-activity-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; }
+  .rok-admin .rok-live-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .rok-admin .rok-menu-row { grid-template-columns: minmax(0, 2.2fr) 96px 112px 72px 92px 72px; gap: 8px; }
+  .rok-admin .rok-menu-toolbar-top { flex-wrap: wrap; }
+  .rok-admin .rok-menu-toolbar-top .rok-search { flex: 1 1 260px; }
+  .rok-admin .rok-slot-card .rok-card-head { padding-bottom: 2px; }
+  .rok-admin .rok-slots { gap: 7px; padding: 12px 14px 0; }
+  .rok-admin .rok-slot-note { margin-left: 14px; margin-right: 14px; }
+
+  .rok-admin .rok-gate-inner { width: min(1100px, 100% - 48px); grid-template-columns: minmax(0, 1fr) minmax(400px, 460px); }
+  .rok-admin .rok-gate-book { margin-left: 26px; }
+
+  .rok-admin .rok-book-page { padding: 20px 22px 16px; }
+  .rok-admin .rok-book-page-left { padding-right: 28px; }
+  .rok-admin .rok-book-page-right { padding-left: 28px; }
+}
+
+@media (max-width: 1024px) {
+  .rok-admin .rok-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rok-admin .rok-res-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rok-admin .rok-ledger-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rok-admin .rok-floor-zones { grid-template-columns: minmax(0, 1fr); }
+  .rok-admin .rok-zone-tables { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rok-admin .rok-zone-photo { height: 176px; }
+  .rok-admin .rok-lanes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .rok-admin .rok-lane-head { padding: 11px 11px 10px; gap: 8px; }
+  .rok-admin .rok-lane-head h3 { font-size: 18px; }
+  .rok-admin .rok-live-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rok-admin .rok-activity-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rok-admin .rok-menu-row { grid-template-columns: minmax(0, 2fr) 90px 104px 64px 84px 66px; padding-left: 12px; padding-right: 12px; }
+  .rok-admin .rok-star-btn { min-width: 56px; padding: 0 6px; }
+  .rok-admin .rok-menu-stock > span { width: 44px; }
+  .rok-admin .rok-slots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .rok-admin .rok-kpi-grid { grid-template-columns: minmax(0, 1fr); }
+  .rok-admin .rok-kpi-revenue { grid-column: auto; }
+  .rok-admin .rok-ov-row1 { grid-template-columns: minmax(0, 1fr); }
+  .rok-admin .rok-ov-receipt { grid-column: auto; }
+  .rok-admin .rok-live-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px 14px 0; }
+  .rok-admin .rok-activity-list { grid-template-columns: minmax(0, 1fr); }
+  .rok-admin .rok-lanes { grid-template-columns: minmax(0, 1fr); }
+  .rok-admin .rok-lane-body { min-height: 0; }
+  .rok-admin .rok-zone-tables { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rok-admin .rok-zone-filter { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Menu list switches from table rows to stacked cards */
+  .rok-admin .rok-menu-row-head { display: none; }
+  .rok-admin .rok-menu-rows .rok-menu-row,
+  .rok-admin .rok-menu-row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "item item item"
+      "price hero edit"
+      "station stock stock";
+    gap: 9px 10px; padding: 12px 13px;
+  }
+  .rok-admin .rok-menu-item { grid-area: item; }
+  .rok-admin .rok-menu-station { grid-area: station; }
+  .rok-admin .rok-menu-price { grid-area: price; }
+  .rok-admin .rok-menu-price .rok-price-cell { max-width: 150px; }
+  .rok-admin .rok-menu-hero { grid-area: hero; justify-content: flex-start; }
+  .rok-admin .rok-menu-stock { grid-area: stock; justify-content: flex-end; }
+  .rok-admin .rok-menu-edit { grid-area: edit; }
+
+  /* Drawers & builder collapse to one column */
+  .rok-admin .rok-builder,
+  .rok-admin .rok-ticket-detail-grid,
+  .rok-admin .rok-menu-drawer { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .rok-admin .rok-picker-list { max-height: 40vh; }
+  .rok-admin .rok-builder .rok-basket-list { max-height: 180px; }
+
+  /* Flipbook becomes a single-page stack */
+  .rok-admin .rok-book-scene { padding: 11px; border-radius: 18px; }
+  .rok-admin .rok-book-spread { grid-template-columns: minmax(0, 1fr); }
+  .rok-admin .rok-book-spread::after { display: none; }
+  .rok-admin .rok-book-page { min-height: 0; }
+  .rok-admin .rok-book-page-left {
+    border-radius: 12px 12px 4px 4px; padding: 20px 20px 18px; margin-bottom: 10px;
+    box-shadow: inset 0 -16px 20px -18px rgba(30, 16, 11, .34), inset 0 1px 0 rgba(255, 255, 255, .7);
+  }
+  .rok-admin .rok-book-page-right {
+    border-radius: 4px 4px 12px 12px; padding: 20px 20px 18px;
+    box-shadow: inset 0 16px 20px -18px rgba(30, 16, 11, .34), inset 0 1px 0 rgba(255, 255, 255, .55);
+  }
+  .rok-admin .rok-book-page-foot { margin-top: 20px; }
+  .rok-admin .rok-flipbook-bar { align-items: stretch; }
+  .rok-admin .rok-book-nav { align-self: flex-end; }
+
+  /* Reservation cards & date quick row */
+  .rok-admin .rok-res-grid { grid-template-columns: minmax(0, 1fr); }
+
+  /* Gate stacks intro over the book */
+  .rok-admin .rok-gate-inner {
+    grid-template-columns: minmax(0, 1fr); width: calc(100% - 40px); padding: 28px 0 34px; gap: 24px; align-items: start;
+  }
+  .rok-admin .rok-gate-headline { font-size: clamp(42px, 11vw, 62px); margin-top: 12px; }
+  .rok-admin .rok-gate-lead { margin-top: 12px; font-size: 12.5px; line-height: 1.62; max-width: 46ch; }
+  .rok-admin .rok-gate-facts { margin-top: 16px; }
+  .rok-admin .rok-gate-facts li { padding: 9px 16px 9px 0; margin-right: 16px; }
+  .rok-admin .rok-gate-facts b { font-size: 25px; }
+  .rok-admin .rok-gate-facts span { font-size: 8px; letter-spacing: .08em; }
+  .rok-admin .rok-gate-hint { margin-top: 12px; }
+  .rok-admin .rok-gate-stage-note { display: none; }
+}
+
+@media (max-width: 760px) {
+  .rok-admin .rok-main { padding: 16px 12px 48px; }
+  .rok-admin .rok-topbar-inner { padding-left: 12px; padding-right: 12px; }
+  .rok-admin .rok-brand { gap: 8px; }
+  .rok-admin .rok-brand-mark { width: 32px; height: 32px; font-size: 12.5px; border-radius: 8px; }
+  .rok-admin .rok-brand-text strong { font-size: 13.5px; letter-spacing: .05em; }
+  .rok-admin .rok-brand-text em { font-size: 7px; letter-spacing: .16em; }
+  .rok-admin .rok-tools { gap: 6px; }
+
+  /* Icon-only sync + guest link on phones (label kept for screen readers) */
+  .rok-admin .rok-sync-btn { width: 36px; padding: 0; justify-content: center; gap: 0; }
+  .rok-admin .rok-sync-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px;
+  }
+  .rok-admin .rok-sync-chev { display: none; }
+  .rok-admin .rok-guest-link { width: 36px; padding: 0; justify-content: center; gap: 0; }
+  .rok-admin .rok-guest-link span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px;
+  }
+  .rok-admin .rok-new-order { padding: 0 11px 0 9px; font-size: 11.5px; }
+  .rok-admin .rok-pop { position: fixed; top: 102px; left: 12px; right: 12px; width: auto; max-width: none; }
+  .rok-admin .rok-ribbon { height: 30px; }
+  .rok-admin .rok-ribbon-track, .rok-admin .rok-ribbon-group { height: 30px; }
+  .rok-admin .rok-ribbon-group span { height: 30px; font-size: 9.5px; padding-left: 18px; gap: 9px; }
+
+  .rok-admin .rok-page-head { gap: 12px; margin-bottom: 14px; align-items: flex-start; }
+  .rok-admin .rok-page-head > div:first-child { flex: 1 1 100%; }
+  .rok-admin .rok-page-title { font-size: clamp(32px, 9.4vw, 42px); }
+  .rok-admin .rok-page-sub { font-size: 12px; line-height: 1.55; }
+  .rok-admin .rok-head-side { width: 100%; gap: 7px; }
+  .rok-admin .rok-head-side .rok-btn { flex: 1 1 auto; }
+  .rok-admin .rok-section-title { font-size: 25px; }
+  .rok-admin .rok-card-head { padding: 15px 15px 0; }
+  .rok-admin .rok-card-title { font-size: 21px; }
+
+  .rok-admin .rok-btn { min-height: 38px; padding: 0 12px; font-size: 12px; }
+  .rok-admin .rok-btn-sm { min-height: 32px; padding: 0 10px; font-size: 11px; }
+  .rok-admin .rok-card { border-radius: 16px; }
+
+  .rok-admin .rok-kpi-big { font-size: clamp(30px, 9vw, 38px); }
+  .rok-admin .rok-ov-row1, .rok-admin .rok-ov-row2 { gap: 12px; }
+  .rok-admin .rok-ls-stage { padding-left: 8px; padding-right: 8px; }
+  .rok-admin .rok-zone-filter { gap: 8px; margin-bottom: 12px; }
+  .rok-admin .rok-zone-chip { height: 84px; border-radius: 12px; }
+  .rok-admin .rok-zone-photo { height: 148px; }
+  .rok-admin .rok-zone-tables { padding: 11px 11px 13px; gap: 7px; }
+  .rok-admin .rok-table-tile { padding: 8px; column-gap: 7px; }
+  .rok-admin .rok-queue-head { align-items: flex-start; }
+  .rok-admin .rok-queue-tools { width: 100%; }
+  .rok-admin .rok-queue-tools .rok-btn { flex: 1 1 auto; }
+  .rok-admin .rok-queue-stations { flex: 1 0 100%; white-space: normal; line-height: 1.45; padding: 7px 10px; min-height: 0; }
+
+  /* Menu toolbar */
+  .rok-admin .rok-menu-stats { flex: 1 1 100%; }
+  .rok-admin .rok-menu-stats > div { flex: 1 1 0; padding: 6px 10px; }
+  .rok-admin .rok-head-side > .rok-btn { flex: 1 1 auto; }
+  .rok-admin .rok-menu-toolbar { padding: 12px 12px 11px; }
+  .rok-admin .rok-menu-toolbar-top .rok-search { flex: 1 1 100%; }
+  .rok-admin .rok-soldout-filter { flex: 1 1 100%; justify-content: center; min-height: 36px; }
+  .rok-admin .rok-menu-toolbar .rok-chip-row { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 3px; scrollbar-width: none; }
+  .rok-admin .rok-menu-toolbar .rok-chip-row::-webkit-scrollbar { display: none; }
+  .rok-admin .rok-chip-btn { flex: none; }
+
+  /* Modals become full-height sheets */
+  .rok-admin .rok-modal-drawer {
+    width: 100vw; height: 100dvh; border-radius: 0; border-left: 0;
+  }
+  .rok-admin .rok-modal-center {
+    width: calc(100vw - 18px); max-height: 92dvh; border-radius: 16px;
+  }
+  .rok-admin .rok-modal-panel.rok-modal-wa,
+  .rok-admin .rok-modal-panel.rok-modal-checkin,
+  .rok-admin .rok-modal-panel.rok-modal-confirm { width: calc(100vw - 18px); }
+  .rok-admin .rok-modal-head { padding: 14px 15px 12px; gap: 10px; }
+  .rok-admin .rok-modal-title { font-size: 22px; }
+  .rok-admin .rok-modal-body { padding: 14px 14px 20px; }
+  .rok-admin .rok-steps { gap: 4px; }
+  .rok-admin .rok-step b { font-size: 9px; letter-spacing: 0; }
+  .rok-admin .rok-detail-photo { height: 150px; }
+  .rok-admin .rok-wa textarea { min-height: 190px; }
+  .rok-admin .rok-table-pick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Ledger & reservations */
+  .rok-admin .rok-ledger-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .rok-admin .rok-ledger-strip > div:first-child { grid-column: 1 / -1; }
+  .rok-admin .rok-ledger-strip > div { padding: 9px 11px 10px; }
+  .rok-admin .rok-ledger-strip b { font-size: 14.5px; }
+  .rok-admin .rok-res-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .rok-admin .rok-res-summary > div:first-child { grid-column: 1 / -1; }
+  .rok-admin .rok-res-summary > div { padding: 9px 12px 10px; }
+  .rok-admin .rok-res-summary b { font-size: 20px; }
+  .rok-admin .rok-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px 12px 0; gap: 8px; }
+  .rok-admin .rok-slot-note { margin: 10px 12px 0; }
+  .rok-admin .rok-slot-card .rok-card-head { padding: 15px 14px 0; }
+  .rok-admin .rok-res-card { padding: 12px 12px 12px 14px; }
+  .rok-admin .rok-res-phone { margin-left: 0; }
+  .rok-admin .rok-date-quick { align-self: flex-start; }
+  .rok-admin .rok-reservations .rok-date-field { flex: 1 1 180px; }
+  .rok-admin .rok-confirm .rok-action-row .rok-btn { flex: 1 1 auto; }
+}
+
+@media (max-width: 560px) {
+  .rok-admin .rok-brand-text em { display: none; }
+  .rok-admin .rok-tabs { gap: 1px; padding: 3px; overflow-x: auto; justify-content: space-between; }
+  .rok-admin .rok-tab { flex: 0 0 auto; padding: 0 6px; font-size: 10.2px; gap: 0; min-width: 0; }
+  .rok-admin .rok-tab svg { display: none; }
+  .rok-admin .rok-tab-badge { margin-left: 3px; }
+
+  /* Two-column table tiles & zone chips: let secondary lines breathe instead of clipping */
+  .rok-admin .rok-table-sub { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; }
+  .rok-admin .rok-table-tile { padding: 8px 8px; column-gap: 7px; }
+  .rok-admin .rok-zone-chip { height: 94px; }
+  .rok-admin .rok-zone-chip-copy { padding: 9px 10px; }
+  .rok-admin .rok-zone-chip-copy small {
+    white-space: normal; overflow: hidden; text-overflow: clip;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.3;
+  }
+  .rok-admin .rok-new-order { padding: 0 10px 0 8px; }
+
+  .rok-admin .rok-live-thumb { display: none; }
+  .rok-admin .rok-live-grid { gap: 7px; padding: 11px 12px 0; }
+  .rok-admin .rok-live-card { padding: 8px; gap: 8px; }
+  .rok-admin .rok-ls-foot { font-size: 9.5px; }
+  .rok-admin .rok-station-foot { gap: 8px; }
+
+  .rok-admin .rok-flipbook-tabs { width: 100%; }
+  .rok-admin .rok-book-tab { flex: 1 1 0; justify-content: center; padding: 7px 3px; gap: 0; }
+  .rok-admin .rok-book-tab svg { display: none; }
+  .rok-admin .rok-book-tab small { font-size: 7px; letter-spacing: .06em; }
+  .rok-admin .rok-book-tab b { font-size: 10.5px; }
+  .rok-admin .rok-book-scene { padding: 8px; border-radius: 16px; }
+  .rok-admin .rok-book-page { padding: 17px 15px 15px; }
+  .rok-admin .rok-book-title { font-size: clamp(28px, 8.6vw, 34px); }
+  .rok-admin .rok-book-subtitle { font-size: 23px; }
+  .rok-admin .rok-book-lead { font-size: 11px; }
+  .rok-admin .rok-book-hero strong { font-size: clamp(23px, 7.4vw, 30px); letter-spacing: -.05em; }
+  .rok-admin .rok-book-page-foot { font-size: 7px; gap: 6px; }
+  .rok-admin .rok-flipbook-bar { gap: 8px; }
+  .rok-admin .rok-book-bottom { gap: 8px; }
+  .rok-admin .rok-book-dots { display: none; }
+  .rok-admin .rok-book-bottom .rok-btn { flex: 1 1 0; padding: 0 8px; font-size: 11px; gap: 5px; }
+  .rok-admin .rok-day-bars { height: 160px; gap: 3px; background-size: 100% 36px; }
+  .rok-admin .rok-day-bar > i { max-width: 22px; }
+  .rok-admin .rok-hour-bars .rok-day-bar > i { max-width: 14px; }
+  .rok-admin .rok-split-row { grid-template-columns: 80px minmax(0, 1fr) auto; gap: 7px; }
+  .rok-admin .rok-split-row > strong { font-size: 9.5px; }
+  .rok-admin .rok-archive { min-width: 400px; }
+  .rok-admin .rok-archive-wrap { max-height: 300px; }
+  .rok-admin .rok-archive-actions .rok-btn { flex: 1 1 auto; }
+  .rok-admin .rok-ledger-footnote { padding: 12px 13px; }
+
+  .rok-admin .rok-zone-filter { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rok-admin .rok-zone-chip-copy { padding: 8px 9px; }
+  .rok-admin .rok-zone-chip-copy b { font-size: 15.5px; }
+  .rok-admin .rok-zone-chip-copy small { font-size: 8px; }
+  .rok-admin .rok-zone-tables { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .rok-admin .rok-menu-row { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .rok-admin .rok-menu-price .rok-price-cell { max-width: 132px; height: 34px; }
+  .rok-admin .rok-menu-hero .rok-star-btn span { display: none; }
+  .rok-admin .rok-star-btn { min-width: 38px; width: 38px; padding: 0; }
+  .rok-admin .rok-menu-stock > span { width: auto; }
+  .rok-admin .rok-menu-stats > div { padding: 6px 8px; }
+  .rok-admin .rok-menu-stats span { font-size: 7px; letter-spacing: .06em; }
+  .rok-admin .rok-menu-stats b { font-size: 13.5px; }
+
+  .rok-admin .rok-slot-time { font-size: 23px; }
+  .rok-admin .rok-slot-desc { min-height: 0; }
+  .rok-admin .rok-res-facts > span { font-size: 9.5px; }
+  .rok-admin .rok-res-grid { gap: 10px; }
+  .rok-admin .rok-zone-photo { height: 138px; }
+
+  .rok-admin .rok-gate-inner { width: calc(100% - 30px); padding: 22px 0 28px; gap: 20px; }
+  .rok-admin .rok-gate-book { height: 560px; max-width: 348px; }
+  .rok-admin .rok-gate-page-inner { padding: 20px 18px 14px 28px; }
+  .rok-admin .rok-gate-page-title { font-size: 27px; margin-top: 10px; }
+  .rok-admin .rok-pin-cell { height: 50px; }
+  .rok-admin .rok-key { height: 38px; }
+  .rok-admin .rok-gate-cover-title { font-size: 54px; }
+  .rok-admin .rok-gate-crest { width: 112px; height: 112px; margin-top: 14px; }
+  .rok-admin .rok-gate-facts { flex-wrap: nowrap; overflow-x: auto; }
+  .rok-admin .rok-gate-facts li { flex: none; }
+
+  .rok-admin .rok-toasts { right: 10px; left: 10px; bottom: 12px; max-width: none; align-items: stretch; }
+}
+
+@media (max-width: 380px) {
+  .rok-admin .rok-tab { font-size: 9.5px; padding: 0 4px; }
+  .rok-admin .rok-zone-tables { grid-template-columns: minmax(0, 1fr); }
+  .rok-admin .rok-menu-row { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .rok-admin .rok-menu-price .rok-price-cell { max-width: 112px; }
+}
+
+/* ==========================================================================
+   Reduced motion & print-safety
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .rok-admin *,
+  .rok-admin *::before,
+  .rok-admin *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .rok-admin .rok-ribbon-track { animation: none !important; }
+  .rok-admin .rok-flip-card { transition: none !important; }
+}
